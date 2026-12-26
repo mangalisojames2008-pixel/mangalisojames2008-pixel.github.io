@@ -1,0 +1,5 @@
+{
+  "help": "Real customer reviews only. Copy one block per review. product = the slug in products.json. rating = 1 to 5. date = YYYY-MM-DD. verified = true only when you matched the order number in Shopify. Never put the order number, phone or email in this file: it is public. Publish low ratings too; reply is optional.",
+  "example": { "product": "colmi-r10", "rating": 4, "title": "Short title", "text": "What the customer wrote, in their own words.", "name": "First name and initial", "town": "Town", "date": "2027-01-31", "verified": true, "reply": "" },
+  "reviews": []
+}

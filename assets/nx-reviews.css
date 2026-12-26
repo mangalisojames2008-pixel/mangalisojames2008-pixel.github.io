@@ -1,0 +1,38 @@
+/* NEXERA reviews: uses the shop's own paper, card and ember colours (assets/styles.css) */
+.nxr-sec { padding: 56px 0; }
+.nxr__head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+.nxr__head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 8px; }
+.nxr__none { margin: 0; color: var(--muted); }
+.nxr__avg { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); }
+.nxr__avg b { font-size: 1.6rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.nxr-stars { position: relative; display: inline-block; width: 100px; height: 20px; flex: none; vertical-align: -4px; }
+.nxr-stars svg { position: absolute; inset: 0 auto auto 0; width: 100px; height: 20px; max-width: none; }
+.nxr-stars > span { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.nxr-stars .off { fill: rgba(21, 22, 26, .16); } .nxr-stars .on { fill: var(--ember); }
+.nxr-jump { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .95rem; text-underline-offset: 3px; }
+.nxr__bars { display: grid; gap: 2px; max-width: 460px; margin-bottom: 20px; }
+.nxr__bars button { display: grid; grid-template-columns: 38px 1fr 32px; gap: 12px; align-items: center; min-height: 36px; padding: 0 8px; border: 0; border-radius: 10px; background: none; font-size: .9rem; text-align: left; font-variant-numeric: tabular-nums; }
+.nxr__bars button[aria-pressed="true"] { background: rgba(232, 69, 44, .12); } .nxr__bars button:disabled { opacity: .5; cursor: default; }
+.nxr__bars i { height: 8px; border-radius: 99px; background: rgba(21, 22, 26, .1); overflow: hidden; } .nxr__bars i b { display: block; height: 100%; background: var(--ember); border-radius: inherit; }
+.nxr__tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; } .nxr__tools p { margin: 0; color: var(--muted); }
+.nxr__list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 860px) { .nxr__list { grid-template-columns: 1fr 1fr; } }
+.nxr__list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 20px; overflow-wrap: anywhere; }
+.nxr__list h3 { font-size: 1.1rem; margin: 10px 0 4px; } .nxr__list p { margin: 8px 0 0; }
+.nxr__by { color: var(--muted); font-size: .9rem; } .nxr__by b { color: var(--text); font-weight: 600; }
+.nxr__by span { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 99px; background: rgba(21, 122, 65, .12); color: #10652f; font-size: .8rem; font-weight: 600; }
+.nxr__list .link { display: inline-block; margin-top: 8px; font-size: .9rem; }
+.nxr__reply { padding: 12px 14px; border-radius: 12px; background: var(--paper-2); font-size: .95rem; } .nxr__reply b { display: block; }
+.nxr__form { display: grid; gap: 16px; max-width: 640px; margin-bottom: 28px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
+.nxr__form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
+.nxr__form :is(input:not([type="radio"]), textarea, select), .nxr__tools select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid rgba(21, 22, 26, .22); border-radius: var(--r-ctl); background: #fff; font-size: 16px; font-weight: 400; }
+.nxr__tools select { min-height: 44px; }
+.nxr__two { display: grid; gap: 16px; } @media (min-width: 560px) { .nxr__two { grid-template-columns: 1fr 1fr; } }
+.nxr__note { margin: 0; color: var(--muted); font-size: .875rem; }
+.nxr__pick { border: 0; margin: 0; padding: 0; } .nxr__pick legend { padding: 0; font-weight: 500; font-size: .95rem; }
+.nxr__pick > span { display: inline-flex; flex-direction: row-reverse; margin-left: -6px; }
+.nxr__pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nxr__pick label { padding: 6px; cursor: pointer; } .nxr__pick svg { width: 32px; height: 32px; fill: rgba(21, 22, 26, .18); }
+.nxr__pick input:checked ~ label svg { fill: var(--ember); }
+@media (hover: hover) { .nxr__pick label:hover svg, .nxr__pick label:hover ~ label svg { fill: #f0785f; } }
+.nxr__pick input:focus-visible + label { outline: 2px solid var(--ember); border-radius: 8px; }
