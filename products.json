@@ -3,7 +3,7 @@
     {
       "id": "watches",
       "name": "Watches",
-      "line": "Fitness watches and bands, from R599"
+      "line": "Fitness watches and bands for training, sleep and calls"
     },
     {
       "id": "rings",
@@ -204,7 +204,7 @@
       "name": "Colmi P71 smartwatch",
       "category": "watches",
       "price": 599,
-      "description": "A large screen and calls from the wrist for under R600. A good first smartwatch for steps, sleep and workouts.",
+      "description": "A large screen and calls from the wrist. A good first smartwatch for steps, sleep and workouts.",
       "features": [
         "1.9-inch IPS screen",
         "Bluetooth calls with built-in speaker and mic",
@@ -271,7 +271,7 @@
       "name": "Spovan PR3 outdoor sports watch",
       "category": "watches",
       "price": 899,
-      "description": "A rugged outdoor watch for trail runs, hikes and site work. Ask us on WhatsApp which version is in stock before you order.",
+      "description": "A rugged outdoor watch for trail runs, hikes and site work. Ask us on WhatsApp which version we can get before you order.",
       "features": [
         "50 m water rating",
         "Steps, distance and calories",

@@ -1,6 +1,6 @@
 /* =========================================================
    STORE SETTINGS: change these, nothing else needs to change.
-   Prices and products live in products.json.
+   Prices, and which products are for sale, come live from Shopify. Texts and photos live in products.json.
    ========================================================= */
 window.STORE = {
   /* The store name, shown in the logo, page titles and footer */
@@ -40,6 +40,9 @@ window.STORE = {
   /* Delivery prices shown on the delivery page (set the same rates in Shopify). No courier names or fixed times on the site. */
   deliveryRates: 'Locker R59 · door to door R99 · free on orders over R1 200',
   deliveryTime: '10–20 business days',
+  /* the same two fees on their own, for the product page and the cart (free from: assets/free-delivery.js) */
+  feeLocker: 'R59',
+  feeDoor: 'R99',
 
   /* Bundle builder: rand off shown in the builder when a watch and a case are picked.
      With Shopify, create the matching discount code in Shopify and put it in shopify.bundleCode. 0 = no discount */

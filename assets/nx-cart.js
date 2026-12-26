@@ -41,7 +41,7 @@
       <div class="nxc__free" data-free-delivery></div>
       <ul class="nxc__list"></ul>
       <div class="nxc__empty" hidden>${TROLLEY}<p>Your cart is empty.</p><a class="btn" href="shop.html">See the shop</a></div>
-      <div class="nxc__foot"><p class="nxc__sum"><span>Subtotal</span><b></b></p><p class="nxc__small">Delivery is shown at checkout.</p>
+      <div class="nxc__foot"><p class="nxc__sum"><span>Subtotal</span><b></b></p><p class="nxc__small"></p>
         <a class="btn btn--block" href="cart.html">Go to checkout</a><button type="button" class="nxc__more">Keep shopping</button></div>`;
     document.body.append(shade, box);
     const q = s => box.querySelector(s), list = q('.nxc__list');
@@ -61,7 +61,7 @@
             <button type="button" class="nxc__rm" data-n="${n}" data-d="all" aria-label="Remove ${esc(p.name)}">Remove</button></div></div>
           <b class="nxc__price">${fmt(p.price * i.qty)}</b></li>`;
       }).join('');
-      q('.nxc__sum b').textContent = fmt(sub);
+      q('.nxc__sum b').textContent = fmt(sub); q('.nxc__small').textContent = Shop.shipText(sub);
       if (window.NXFree) window.NXFree.render(sub);
     };
     list.addEventListener('click', e => {

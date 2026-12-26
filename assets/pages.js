@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const go = () => {
-    const { S, $, $$, esc, fmt, load, cart, card, fill, bezel, url, srcAttrs, toast, waLink, waReady } = window.Shop;
+    const { S, $, $$, esc, fmt, load, fresh, prune, freeFrom, shipText, cart, card, fill, bezel, url, srcAttrs, toast, waLink, waReady } = window.Shop;
     const page = document.body.dataset.page;
     const q = new URLSearchParams(location.search);
     const fail = el => { if (el) el.innerHTML = '<p class="muted">Products could not load. Check your connection and refresh.</p>'; };
@@ -31,7 +31,7 @@
           $$('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cat)));
           const c = d.cat[cat];
           $('[data-shop-title]').textContent = c ? c.name : 'Shop';
-          $('[data-shop-line]').textContent = c ? c.line : 'Every watch, smart ring and watch case we stock, in rand.';
+          $('[data-shop-line]').textContent = c ? c.line : 'Every watch, smart ring and watch case we sell, in rand.';
           document.title = `${c ? c.name : 'Shop'} · ${S.name}`;
         };
         $('[data-filters]').addEventListener('click', e => {
@@ -122,7 +122,9 @@
         if (p.category === 'rings') { $('[data-sizeguide]').hidden = false; fillSizes(d); }
 
         const qEl = $('[data-qty]');
-        $$('[data-q]').forEach(b => b.addEventListener('click', () => { qty = Math.min(20, Math.max(1, qty + +b.dataset.q)); qEl.textContent = qty; }));
+        $$('[data-q]').forEach(b => b.addEventListener('click', () => { qty = Math.min(20, Math.max(1, qty + +b.dataset.q)); qEl.textContent = qty; ship(); }));
+        const ship = () => { $('[data-ship]').textContent = shipText(p.price * qty); };
+        ship();
 
         const addBtn = $('[data-add-btn]');
         if (!p.inStock) { addBtn.disabled = true; addBtn.textContent = 'Sold out'; }
@@ -202,8 +204,10 @@
         $('[data-subtotal]').textContent = fmt(t.sub);
         $('[data-save-row]').hidden = !t.save;
         $('[data-save]').textContent = '−' + fmt(t.save);
-        $('[data-delivery]').textContent = t.del == null ? (shopDomain ? 'Shown at checkout' : 'Confirmed by email') : t.del === 0 ? 'Free' : fmt(t.del);
-        $('[data-total]').textContent = fmt(t.total) + (t.del == null ? ' + delivery' : '');
+        const free = t.del === 0 || t.sub - t.save >= freeFrom();
+        $('[data-delivery]').textContent = free ? 'Free' : t.del == null ? `${S.feeLocker} or ${S.feeDoor}` : fmt(t.del);
+        $('[data-ship]').textContent = shipText(t.sub - t.save);
+        $('[data-total]').textContent = fmt(t.total) + (free || t.del != null ? '' : ' + delivery');
       };
       const change = (n, fn) => { const items = lines(); fn(items, n); cart.set(items.filter(i => i.qty > 0)); draw(); };
       $('[data-lines]').addEventListener('click', e => {
@@ -309,10 +313,24 @@
           err.hidden = false; return;
         }
         btn.disabled = true; btn.textContent = 'Opening checkout…';
-        storefrontCheckout(r)
-          .catch(e => { console.warn('Storefront API checkout failed, using the cart link instead:', e.message); return cartLink(r); })
-          .then(url => { location.href = url; });
-        setTimeout(() => { btn.disabled = false; btn.textContent = 'Checkout'; }, 6000);
+        const ready = () => { btn.disabled = false; btn.textContent = 'Checkout'; };
+        const checkout = storefrontCheckout(r)
+          .catch(e => { console.warn('Storefront API checkout failed, using the cart link instead:', e.message); return cartLink(r); });
+        /* the page may have been open for a while: if a price changed or a product was switched off, show that first */
+        const seen = Object.fromEntries(lines().map(i => [i.slug, data.bySlug[i.slug].price]));
+        fresh().then(d => {
+          const moved = Object.keys(seen).map(s => d.bySlug[s]).filter(p => p && p.price !== seen[p.slug]);
+          data = d;
+          const gone = prune(d, true);
+          if (gone.length || moved.length) {
+            draw(); ready();
+            err.textContent = [...gone.map(n => `We no longer sell the ${n}, so we took it out of your cart.`),
+              ...moved.map(p => `The ${p.name} is now ${fmt(p.price)}.`), 'Check your cart, then tap Checkout again.'].join(' ');
+            err.hidden = false; return;
+          }
+          checkout.then(url => { location.href = url; });
+          setTimeout(ready, 6000);
+        });
       });
 
       load().then(d => { data = d; draw(); }).catch(() => fail($('[data-lines]')));

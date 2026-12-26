@@ -146,6 +146,8 @@ html:not(.js) .chapter__sticky { position: static; height: auto; }
 
 /* header: sits over the film, see-through at the very top, light text */
 .home .bento-wrap { padding-top: 72px; }
+/* a whole category switched off: the tiles that are left share the row */
+.bento:has(> [hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 
 /* logo over the dark film, top left; it scrolls away with the page */
 .home .nx-head { position: absolute; top: 0; left: 0; right: 0; color: var(--on-ink); max-width: none; }

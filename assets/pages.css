@@ -38,6 +38,8 @@
 .pdp__row { display: flex; gap: 12px; }
 .pdp__add { flex: 1; }
 .pdp__err { color: var(--ember-ink); margin: 0; }
+.pdp__ship { margin: 0; }
+.cart__ship { margin: 12px 0 0; }
 .pdp__h { font-size: 1.1rem; letter-spacing: 0; margin: 0 0 12px; }
 .pdp__features { margin: 0 0 16px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .pdp__features li { padding: 12px 0; border-bottom: 1px solid var(--line); }

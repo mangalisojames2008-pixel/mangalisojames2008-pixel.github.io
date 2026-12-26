@@ -11,19 +11,69 @@
   const { esc, fmt, url, srcAttrs, card, fill } = window.ShopCard;
 
   /* ---------- product data ---------- */
-  let dataP = null;
+  /* What is for sale, and at what price, comes live from Shopify, because Shopify is what the shopper pays.
+     The owner switches products on and off and sets prices there (dashboard: see NOTES.md). A product Shopify
+     does not list is off: it disappears from every page. Texts and photos stay in products.json, which also
+     holds the last known price and "off", used only when Shopify can't be reached. */
+  const LIVE = 'nx-live', DAY = 864e5;
+  const remember = m => { try { localStorage.setItem(LIVE, JSON.stringify({ t: Date.now(), m })); } catch (e) { /* storage blocked */ } return m; };
+  const known = maxAge => {
+    try { const k = JSON.parse(localStorage.getItem(LIVE)); return k && k.m && Date.now() - k.t < maxAge ? k.m : null; } catch (e) { return null; }
+  };
+  /* { handle: [price, can be bought] } */
+  async function askShopify() {
+    const sh = S.shopify, ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(`https://${sh.domain}/api/${sh.apiVersion || '2025-10'}/graphql.json`, {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': sh.storefrontToken },
+        body: JSON.stringify({ query: '{products(first:250){nodes{handle availableForSale priceRange{maxVariantPrice{amount}}}}}' })
+      });
+      const list = (await r.json()).data.products.nodes;
+      if (!list.length) throw new Error('Shopify sent an empty list');
+      return remember(Object.fromEntries(list.map(x => [x.handle, [+x.priceRange.maxVariantPrice.amount, x.availableForSale]])));
+    } finally { clearTimeout(t); }
+  }
+  /* Never holds a page up for long. Moving between our own pages uses the list from a moment ago and refreshes it
+     behind the scenes. A new visit or a refresh waits for Shopify, at most 2.5 seconds, then uses the last known list. */
+  function live() {
+    if (!S.shopify || !S.shopify.domain || !S.shopify.storefrontToken) return Promise.resolve(null);
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const inside = document.referrer.startsWith(location.origin + '/') && !(nav && nav.type === 'reload');
+    const ask = askShopify().catch(e => { console.warn('Live prices not available, using the last known ones:', e.message); return known(DAY); });
+    const recent = inside && known(6e5);
+    return recent ? Promise.resolve(recent) : Promise.race([ask, new Promise(ok => setTimeout(() => ok(known(DAY)), 2500))]);
+  }
+  function merge(text, m) {
+    const d = JSON.parse(text), all = d.products;
+    const state = p => {
+      const h = p.shopify && p.shopify.handle;
+      if (m && h) return m[h] || null;
+      return p.off ? null : [p.price, true];
+    };
+    if (!all.some(state)) m = null;                    /* nothing matches: something is wrong at Shopify, so keep the shop open */
+    d.off = {};
+    d.products = all.filter(p => {
+      const s = state(p); delete p.off;
+      if (!s) { d.off[p.slug] = p.name; return false; }
+      p.price = s[0]; p.inStock = p.inStock && s[1];
+      return true;
+    });
+    d.bySlug = Object.fromEntries(d.products.map(p => [p.slug, p]));
+    d.cat = Object.fromEntries(d.categories.map(c => [c.id, c]));
+    return d;
+  }
+  let dataP = null, textP = null;
   function load() {
     if (!dataP) {
-      dataP = fetch('products.json', { cache: 'no-cache' })
-        .then(r => { if (!r.ok) throw new Error('products.json ' + r.status); return r.json(); })
-        .then(d => {
-          d.bySlug = Object.fromEntries(d.products.map(p => [p.slug, p]));
-          d.cat = Object.fromEntries(d.categories.map(c => [c.id, c]));
-          return d;
-        });
+      textP = fetch('products.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('products.json ' + r.status); return r.text(); });
+      dataP = Promise.all([textP, live()]).then(([t, m]) => merge(t, m));
     }
     return dataP;
   }
+  /* ask Shopify again, just before checkout. If it does not answer in 4 seconds, the data we have stays. */
+  const fresh = () => Promise.race([askShopify(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))])
+    .then(m => textP.then(t => { dataP = Promise.resolve(merge(t, m)); return dataP; })).catch(() => load());
 
   /* ---------- cart (kept on this device) ---------- */
   const KEY = 'cart', OLD = 'store-cart-v1';
@@ -162,21 +212,41 @@
     });
   });
 
+  /* a cart that still holds a product we no longer sell: take it out and say so. Returns the names. */
+  function prune(d, quiet) {
+    const it = cart.get(), keep = it.filter(i => d.bySlug[i.slug]);
+    if (keep.length === it.length) return [];
+    const gone = [...new Set(it.map(i => d.off[i.slug]).filter(Boolean))];
+    cart.set(keep);
+    if (gone.length && !quiet) toast(`We no longer sell the ${gone.join(' or the ')}, so we took it out of your cart.`);
+    return gone;
+  }
+  /* menus, links and texts follow what is for sale.
+     data-product="slug slug" hides an element once none of those products is for sale */
+  function follow(d) {
+    const prices = c => d.products.filter(p => p.category === c && !p.addon).map(p => p.price);
+    $$('[data-product]').forEach(el => { el.hidden = !el.dataset.product.trim().split(/\s+/).some(s => d.bySlug[s]); });
+    $$('[data-from-label]').forEach(el => { const ps = prices(el.dataset.fromLabel); if (ps.length) el.textContent = `from ${fmt(Math.min(...ps))}`; });
+    for (const c of Object.keys(d.cat)) {
+      const none = !prices(c).length;
+      $$(`a[href$="shop.html?c=${c}"], a[href="#${c}"], [data-filters] [data-c="${c}"]`).forEach(el => { el.hidden = none; });
+    }
+    $$('a[href$="#bundle"], #bundle').forEach(el => { el.hidden = !(prices('watches').length && prices('cases').length); });
+  }
+  /* one delivery sentence for the product page, the cart and the slide-in cart (amounts: config.js and free-delivery.js) */
+  const freeFrom = () => (window.NXFree ? window.NXFree.THRESHOLD : Infinity);
+  const shipText = total => `Delivery takes ${S.deliveryTime}. ` + (total >= freeFrom() ? 'It is free on this order.'
+    : `It costs ${S.feeLocker} to a locker or ${S.feeDoor} to your door, and is free on orders over ${fmt(freeFrom())}.`);
+
   function start() {
     try { header(); } catch (e) { console.error(e); }
     try { footer(); } catch (e) { console.error(e); }
     try { names(); } catch (e) { console.error(e); }
-    /* a cart saved before a product was removed from the shop: drop that product quietly */
-    load().then(d => { const it = cart.get(), keep = it.filter(i => d.bySlug[i.slug]); if (keep.length !== it.length) cart.set(keep); }).catch(() => {});
-    /* menu labels like "from R599" follow products.json */
-    load().then(d => $$('[data-from-label]').forEach(el => {
-      const ps = d.products.filter(p => p.category === el.dataset.fromLabel && !p.addon).map(p => p.price);
-      if (ps.length) el.textContent = `from ${fmt(Math.min(...ps))}`;
-    })).catch(() => {});
+    load().then(d => { prune(d); follow(d); }).catch(() => {});
     document.documentElement.classList.add('ready');
   }
   window.addEventListener('storage', badge);
 
-  window.Shop = { S, $, $$, esc, fmt, load, cart, card, fill, bezel, url, srcAttrs, toast, icons, waLink, waReady, badge };
+  window.Shop = { S, $, $$, esc, fmt, load, fresh, prune, freeFrom, shipText, cart, card, fill, bezel, url, srcAttrs, toast, icons, waLink, waReady, badge };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

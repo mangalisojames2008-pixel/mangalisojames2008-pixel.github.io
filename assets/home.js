@@ -21,6 +21,39 @@
       });
     }
 
+    /* Products the owner switched off: app.js hides their film scenes (data-product). Here the film closes the gaps:
+       the opening scene shows another product if its own is off, the case row re-centres, the scene numbers follow on. */
+    function closeGaps(d) {
+      if (!Object.keys(d.off).length) return;
+      const hero = $('.cin [data-hero]'), was = hero && hero.dataset.hero;
+      if (hero && !d.bySlug[was]) {
+        const can = d.products.filter(x => !x.photoPending), w = can.filter(x => x.category === 'watches');
+        const p = w.find(x => x.slug !== 'spovan-h7') || w[0] || can[0];          /* the H7 photo is cut off at the edge: only if it is the last watch */
+        if (p) {
+          const cut = `images/cut/${p.slug}`, img = $('.prod', hero), big = (p.hires || []).includes(2160) && p.slug !== 'spovan-h7';
+          img.removeAttribute('width'); img.removeAttribute('height');
+          img.dataset.fallback = p.image; img.alt = p.name;
+          img.srcset = `${cut}-960.webp 960w, ${cut}-1440.webp 1440w${big ? `, ${cut}-2160.webp 2160w` : ''}`;
+          img.src = `${cut}.png`;
+          $('.giant', hero).textContent = { watches: 'READY', rings: 'RING', cases: 'CASE' }[p.category];
+          $('.copy p', hero).textContent = `${p.name}. ${p.description}`;
+          const a = $('.copy .btn', hero); a.href = url(p); $('[data-price]', a).dataset.price = p.slug;
+          hero.dataset.hero = p.slug;
+        }
+      }
+      const row = $('.rise__row');
+      if (row) {
+        const n = $$('.rise__item', row).filter(x => !x.hidden).length;
+        if (n && n < 3) { row.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`; row.style.width = `${n * 33}%`; }
+      }
+      let n = 0;
+      $$('.cin .kick').forEach(k => {
+        const t = k.lastChild;
+        if (!k.closest('[hidden]') && t && /\d\d ·/.test(t.nodeValue || '')) t.nodeValue = t.nodeValue.replace(/\d\d/, String(++n).padStart(2, '0'));
+      });
+      dispatchEvent(new Event('resize'));
+    }
+
     /* ---------- chapters ---------- */
     const chapters = [];
     const STAGE_SIZES = '(max-width: 760px) 90vw, (min-width: 3400px) 1300px, (min-width: 2400px) 900px, 45vw';
@@ -51,7 +84,8 @@
       });
       $$('[data-from]').forEach(el => {
         const ps = d.products.filter(p => p.category === el.dataset.from && !p.addon).map(p => p.price);
-        if (ps.length) el.textContent = fmt(Math.min(...ps));
+        const any = ps.length ? ps : d.products.map(p => p.price);   /* that category is off: the shop's lowest price */
+        el.textContent = fmt(Math.min(...any));
       });
       /* category tiles: the first product in each category that has a real photo */
       $$('[data-tile]').forEach(el => {
@@ -133,6 +167,7 @@
 
     load().then(d => {
       try { showReadyScenes(d); } catch (e) { console.error(e); }
+      try { closeGaps(d); } catch (e) { console.error(e); }
       try { buildChapters(d); } catch (e) { console.error(e); }
       try { buildBundle(d); } catch (e) { console.error(e); }
       kick();
