@@ -22,7 +22,7 @@ window.STORE = {
   },
 
   /* Customer reviews (Supabase). Both values are public by design. Never put a secret key here. */
-  reviews: { url: '', key: '' },
+  reviews: { url: 'https://zdiqxvefuoqjqluunuzv.supabase.co', key: 'sb_publishable_PFl7_2P7eruHnwfry4yxAA_CNu2JLUt' },
 
   /* WhatsApp for questions (contact page, footer, "Ask about this"). Not used for orders.
      Country code + number, digits only: 074 659 2098 is '27746592098'. */
