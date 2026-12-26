@@ -168,9 +168,9 @@ html:not(.js) .chapter__sticky { position: static; height: auto; }
 @media (max-width: 760px) { .cin [data-seq] .seq-wrap { --h: min(50vh, calc(92vw / 1.069)); justify-self: center; align-self: start; margin: 9vh 0 0; } }
 @media (min-width: 2400px) { .cin [data-seq] .seq-wrap { --h: min(72vh, 1300px); } }
 
-/* cases rise in under a night-blue glow */
+/* cases rise in under the same soft white room light as the film (one accent: nx-theme.css) */
 .rise { position: relative; z-index: 1; padding: 16vh 6vw 18vh; text-align: center;
-  background: radial-gradient(60% 45% at 50% 62%, rgba(42, 47, 143, .55), transparent 72%); }
+  background: radial-gradient(60% 45% at 50% 62%, rgb(236 238 244 / .1), transparent 72%); }
 .rise__head h2 { font: 800 clamp(30px, 4.6vw, 64px)/.98 "Inter Tight", system-ui, sans-serif; letter-spacing: -.03em; margin: 0 0 6vh; }
 .rise__row { list-style: none; margin: 0 auto 6vh; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; max-width: 1100px; align-items: end; }
 .rise__item a { display: grid; gap: 8px; justify-items: center; text-decoration: none; color: var(--ink); }

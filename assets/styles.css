@@ -211,6 +211,7 @@ body[data-page="product"] main { min-height: 100svh; }
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .toast a { color: #fff; font-weight: 600; }
+body:has(.toast.is-on) .nxv-top { opacity: 0; visibility: hidden; }   /* back to top waits: it would sit on "View cart" */
 
 /* ---------- plain content pages ---------- */
 .page { padding: 48px 0 80px; }

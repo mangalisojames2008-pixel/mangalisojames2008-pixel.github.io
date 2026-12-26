@@ -1,10 +1,10 @@
 /* NEXERA help centre: fully self-contained. Every rule is scoped to .nxh, so nothing here can touch the store. */
-.nxh { --bg:#07070a; --panel:#111118; --panel2:#17171f; --line:#24242e; --ink:#f3f1ec; --mute:#9d99a6; --brand:#e8452c; --ok:#3ee6c4;
+.nxh { --bg:#07070a; --panel:#111118; --panel2:#17171f; --line:#24242e; --ink:#f3f1ec; --mute:#9d99a6; --brand:#f2f91f; --ok:#f2f91f;
   --ease:cubic-bezier(.2,.8,.1,1); margin:0; background:var(--bg); color:var(--ink);
   font:16px/1.6 "Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
 .nxh *, .nxh *::before, .nxh *::after { box-sizing:border-box; }
 .nxh a { color:var(--ink); }
-.nxh-skip { position:absolute; left:-999px; } .nxh-skip:focus { left:12px; top:12px; z-index:50; background:var(--brand); color:#fff; padding:8px 12px; border-radius:8px; }
+.nxh-skip { position:absolute; left:-999px; } .nxh-skip:focus { left:12px; top:12px; z-index:50; background:var(--brand); color:#0d0e11; padding:8px 12px; border-radius:8px; }
 .nxh-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 
 .nxh-top { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:14px 5vw;
@@ -87,7 +87,7 @@
 
 .nxh-dl { display:grid; grid-template-columns:minmax(140px,220px) 1fr; gap:10px 18px; margin:0 0 18px; padding:18px; background:var(--panel); border:1px solid var(--line); border-radius:18px; }
 .nxh-dl dt { color:var(--mute); font-size:14px; } .nxh-dl dd { margin:0; word-break:break-word; }
-.nxh [data-cfg] .nxh-todo, .nxh .nxh-todo { color:#ffb648; }
+.nxh [data-cfg] .nxh-todo, .nxh .nxh-todo { color:#f2f91f; }
 
 .nxh mark { background:color-mix(in srgb, var(--brand) 35%, transparent); color:inherit; border-radius:3px; }
 .nxh-empty { text-align:center; color:var(--mute); padding:6vh 0; }

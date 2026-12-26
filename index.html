@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-theme="dial">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,8 +13,8 @@
 <link rel="preload" as="image" href="images/cut/xiaomi-redmi-watch-5-active.png" imagesrcset="images/cut/xiaomi-redmi-watch-5-active-960.webp 960w, images/cut/xiaomi-redmi-watch-5-active-1440.webp 1440w, images/cut/xiaomi-redmi-watch-5-active-2160.webp 2160w" imagesizes="(max-width:760px) 70vw, (min-width:3400px) 1800px, (min-width:2400px) 1300px, 84vw" fetchpriority="high">
 <link rel="stylesheet" href="cinema/cinema.css?v=cef52a6d">
 <link rel="stylesheet" href="motion/nexera-motion.css?v=b1673f83">
-<link rel="stylesheet" href="assets/styles.css?v=2941d640">
-<link rel="stylesheet" href="assets/home.css?v=10d2f160">
+<link rel="stylesheet" href="assets/styles.css?v=07df89f1">
+<link rel="stylesheet" href="assets/home.css?v=f70571a8">
 <link rel="stylesheet" href="ui/nexera-ui.css?v=d94246ea">
 <link rel="stylesheet" href="assets/free-delivery.css?v=3e34a427">
 <link rel="stylesheet" href="assets/nx-cart.css?v=5b6ecb89">
@@ -29,6 +29,9 @@
 <script src="assets/nx-ratings.js?v=27a03258" defer></script>
 <script src="assets/nx-reviews.js?v=1c1f15ae" defer></script>
 <script src="assets/home.js?v=2ff527a5" defer></script>
+<link rel="stylesheet" href="assets/nx-theme.css?v=371b6203">
+<link rel="stylesheet" href="assets/nx-moves.css?v=c8f1cb3d">
+<script src="assets/nx-moves.js?v=1ae7a679" defer></script>
 </head>
 <body class="home">
 <!-- NEXERA menu (ui/menu-snippet.html, links set for this store) -->
@@ -79,7 +82,7 @@
   </div>
 
   <!-- 1 · INTRO: plays on load, then scrubs out on scroll -->
-  <div class="scene" style="--len:240" data-glow="#ff7a2b">
+  <div class="scene" style="--len:240" data-glow="#f2f91f">
     <div class="stage">
       <div class="giant-wrap" aria-hidden="true">
         <p class="giant" data-k="0:o1 s1 | .55:o1 s1.05 | 1:o0 s1.14 b10">ACTIVE</p>
@@ -111,7 +114,7 @@
   </div>
 
   <!-- 2 · STAT: counter scrubs with scroll, product slides right -->
-  <div class="scene" style="--len:260" data-glow="#ffb648">
+  <div class="scene" style="--len:260" data-glow="#f2f91f">
     <div class="stage">
       <div class="prod-glow" data-k="0:o0 x16 | .15:o.6 x16 | .85:o.6 | 1:o0"></div>
       <img class="prod prod--right"
@@ -135,7 +138,7 @@
   </div>
 
   <!-- 3 · RISE & TURN: Band 10 rises in, turns to face you, then steps aside for the number (never bigger than normal size) -->
-  <div class="scene" style="--len:280" data-glow="#ffe6a8">
+  <div class="scene" style="--len:280" data-glow="#f2f91f">
     <div class="stage">
       <div class="giant-wrap" aria-hidden="true"><p class="giant" data-k="0:o0 y8 | .18:o1 y0 | .55:o1 | .7:o0 y-6">BAND 10</p></div>
       <div class="prod-glow" data-k="0:o0 | .2:o.6 | .45:o.6 x0 | .62:x16 | .9:o.6 | 1:o0 x16"></div>
@@ -161,7 +164,7 @@
   </div>
 
   <!-- 4 · SCREENLESS: Spovan H7, cool blue glow -->
-  <div class="scene" style="--len:260" data-glow="#6fa8ff">
+  <div class="scene" style="--len:260" data-glow="#f2f91f">
     <div class="stage">
       <div class="giant-wrap" aria-hidden="true"><p class="giant" data-k="0:o0 s.9 | .15:o1 s1 | .8:o1 | 1:o0 s1.1 b10">NO SCREEN</p></div>
       <div class="prod-glow" data-k="0:o0 x14 | .15:o.7 | .85:o.7 | 1:o0"></div>
@@ -186,7 +189,7 @@
   </div>
 
   <!-- 5 · RING -->
-  <div class="scene" style="--len:260" data-glow="#d9b27a">
+  <div class="scene" style="--len:260" data-glow="#f2f91f">
     <div class="stage">
       <div class="giant-wrap" aria-hidden="true"><p class="giant" data-k="0:o0 s.9 | .15:o1 s1 | .8:o1 | 1:o0 s1.1 b10">RING</p></div>
       <div class="prod-glow" data-k="0:o0 x14 | .15:o.7 | .85:o.7 | 1:o0"></div>
@@ -213,7 +216,7 @@
   <!-- 6 · OUTDOOR: Spovan PR3 tilts forward under a sunrise sweep (frames from the owner's Higgsfield clip, checked
        frame by frame against our real photo; background cut out). Owner's motion kit: motion/nexera-motion.js [data-seq].
        The product holds still, makes its one move (0.08-0.65 of the scene), then the copy comes in (0.62-1). -->
-  <div class="scene" data-seq="frames/pr3/" data-count="96" data-range="0.08-0.65" data-glow="#ffa53a">
+  <div class="scene" data-seq="frames/pr3/" data-count="96" data-range="0.08-0.65" data-glow="#f2f91f">
     <div class="stage seq-stage">
       <div class="giant-wrap" aria-hidden="true"><p class="giant" data-k="0:o0 x-20 | .2:o1 x0 | .8:o1 | 1:o0 x20 b10">OUTDOOR</p></div>
       <div class="prod-glow" data-k="0:o0 x14 | .2:o.7 | .85:o.7 | 1:o0"></div>
@@ -231,7 +234,7 @@
   </div>
 
   <!-- 7 · CASES: the three real case photos rise into place under a night-blue glow (owner's motion kit, [data-rise]) -->
-  <div class="rise" data-rise data-glow="#2a2f8f" role="region" aria-labelledby="riseTitle">
+  <div class="rise" data-rise data-glow="#f2f91f" role="region" aria-labelledby="riseTitle">
     <div class="rise__head">
       <span class="kick">NEXERA <i></i> 07 · Cases</span>
       <h2 id="riseTitle">A safe place for it at night.</h2>
@@ -263,7 +266,7 @@
   </div>
 
   <!-- PROMISE: the words slide up in order and a delivery route draws itself as you scroll ([data-promise], 200vh, sticky stage) -->
-  <div class="promise" data-promise data-glow="#e8452c" role="region" aria-labelledby="promiseTitle">
+  <div class="promise" data-promise data-glow="#f2f91f" role="region" aria-labelledby="promiseTitle">
     <div class="promise__stage">
       <span class="kick">NEXERA <i></i> Our promise</span>
       <h2 id="promiseTitle" class="promise__words"><span data-word><span>Real gear.</span></span> <span data-word><span>Local delivery.</span></span> <span data-word><span>No guesswork.</span></span></h2>

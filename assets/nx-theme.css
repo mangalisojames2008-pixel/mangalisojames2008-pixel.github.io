@@ -1,0 +1,51 @@
+/* NEXERA colour theme. Loaded last. The rule: two calm base colours, one loud accent, nothing else.
+   Bases: watch-case black and chalk. Accent: picked by <html data-theme="...">
+     dial  = the yellow of the digits on our own Redmi watch photo (measured on images/xiaomi-redmi-watch-5-active.jpg)
+     ember = the NEXERA orange, now the same orange in every scene
+   The accent only marks what to press, what is selected and the one lit thing in a scene.
+   Text on the accent is always black. On light pages the accent is never used for text, thin lines or stars. */
+html[data-theme] {
+  --paper: #f3f3f0; --paper-2: #e8e8e4; --card: #fcfcfa; --stage: #efefec;
+  --ink: #0d0e11; --ink-2: #17181c; --text: #131417; --muted: #585a61;
+  --ember: var(--nx-hot); --brand: var(--nx-hot); --nx-accent: var(--nx-hot);
+}
+html[data-theme="dial"]  { --nx-hot: #f2f91f; --nx-hot-2: #fbff7a; --nx-rgb: 242 249 31; --nx-star: #131417; --nx-line-on-paper: #131417; }
+html[data-theme="ember"] { --nx-hot: #ff5a2b; --nx-hot-2: #ff7d57; --nx-rgb: 255 90 43;  --nx-star: #d23f16; --nx-line-on-paper: #c23a14; }
+
+/* light pages */
+html[data-theme] .btn:not(.btn--ghost):not(.btn--wa) { color: #0d0e11; }
+html[data-theme] .btn:not(.btn--ghost):not(.btn--wa):hover { background: var(--nx-hot-2); }
+html[data-theme="dial"] :is(.btn:not(.btn--ghost):not(.btn--wa), .chip[aria-pressed="true"], .chip[aria-checked="true"]) { border-color: rgba(13, 14, 17, .9); }
+html[data-theme] .chip:is([aria-pressed="true"], [aria-checked="true"]) { color: #0d0e11; }
+html[data-theme] .kicker { color: var(--muted); }
+html[data-theme] .on-ink .kicker, html[data-theme] .section--ink .kicker { color: var(--on-ink-muted); }
+html[data-theme] .nx-badge { color: var(--muted); }
+html[data-theme] .bezel .hot { color: var(--nx-line-on-paper); }
+html[data-theme] :is(.nxm__stars, .nxr-stars) .on { fill: var(--nx-star); }
+html[data-theme] .nxr__bars i b { background: var(--nx-star); }
+html[data-theme] .nxr__bars button[aria-pressed="true"] { background: rgba(19, 20, 23, .08); }
+html[data-theme] .nxr__pick input:checked ~ label svg { fill: var(--nx-star); }
+@media (hover: hover) { html[data-theme] .nxr__pick label:hover svg, html[data-theme] .nxr__pick label:hover ~ label svg { fill: var(--muted); } }
+html[data-theme] :focus-visible { outline-color: var(--nx-line-on-paper); }
+html[data-theme] :is(.on-ink, .section--ink, .cin, .nx-menu, .nxc, .nx-burger, .nx-cartbtn, .footer, footer) :focus-visible,
+html[data-theme] :is(.nx-burger, .nx-cartbtn):focus-visible { outline-color: var(--nx-hot); }
+html[data-theme] .field :is(input, textarea, select):focus { outline-color: var(--nx-line-on-paper); }
+html[data-theme] :is(.nx-count, .nx-cartbtn__n, .nx-menu .nx-wa) { color: #0d0e11; }
+
+/* the film: one light, one accent */
+html[data-theme] .cin { --deep: #08090b; --glow: var(--nx-hot); }
+html[data-theme] .cin .btn { background: var(--nx-hot); color: #0d0e11; }
+html[data-theme] .cin .btn:hover { background: var(--nx-hot-2); }
+html[data-theme] .giant { background-image: linear-gradient(90deg, #212329 0 50%, var(--nx-hot) 50% 100%); }   /* the cut hides behind the product: a lit half and a dark half, no rainbow */
+html[data-theme="dial"] .prod-glow { background: radial-gradient(closest-side, rgb(255 255 255 / .34), rgb(255 255 255 / .1) 55%, transparent); }
+html[data-theme="dial"] .cin-ambient { background: radial-gradient(60% 45% at 50% 78%, rgb(236 238 244 / .1), transparent 70%); }   /* yellow light on black turns green, so the room light is white */
+html[data-theme="dial"] .nx-ambient { opacity: .3; filter: grayscale(1); }
+html[data-theme] .kick i { background: var(--nx-hot); }
+html[data-theme] .promise__stops i { background: var(--nx-hot); box-shadow: 0 0 0 5px rgb(var(--nx-rgb) / .2); }
+
+/* the intro keeps its exact timing: only the light changes */
+html[data-theme="dial"] .brand-intro { --bi-core: 250 250 240; --bi-glow: 242 249 31; --bi-deep: 200 200 190; --bi-line: 242 249 31; }
+html[data-theme="dial"] .bi-plate { filter: grayscale(1) brightness(1.05); }
+html[data-theme="dial"] .bi-beam { filter: grayscale(.85); }
+
+html[data-theme] :is(.on-ink, .section--ink, .chapter--ink) .nx-badge { color: var(--on-ink-muted); }

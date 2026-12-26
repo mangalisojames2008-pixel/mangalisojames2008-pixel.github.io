@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-theme="dial">
 <head>
 <meta charset="utf-8">
 <script>/* the store moved from /wearables/ to the main address (28 Nov 2026): send old links to the same page there */
@@ -10,15 +10,16 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ui/nexera-ui.css?v=d94246ea">
 <style>
-  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f4f2ed; color: #15161a; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 16px; }
-  main a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #e8452c; color: #14100f; text-decoration: none; font-weight: 600; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--paper); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 16px; }
+  main a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--nx-hot); box-shadow: inset 0 0 0 1px rgba(13, 14, 17, .9); color: #0d0e11; text-decoration: none; font-weight: 600; }
   h1 { font-weight: 600; letter-spacing: -.02em; margin: 0 0 8px; }
-  p { color: #5d5f66; margin: 0 0 24px; }
+  p { color: var(--muted); margin: 0 0 24px; }
   body { grid-template-rows: 1fr auto; }
   .nx-menu .nx-top { display: flex; align-items: center; gap: 10px; }
   .nx-menu p, .nx-menu .nx-foot span { color: inherit; }
   .nx-wordmark--light { width: 100%; margin: 4vh 0 0; background-image: linear-gradient(180deg, #15161a 10%, transparent 95%); }
 </style>
+<link rel="stylesheet" href="/assets/nx-theme.css?v=371b6203">
 </head>
 <body>
 <!-- NEXERA menu (ui/menu-snippet.html, links set for this store) -->
