@@ -48,7 +48,8 @@
     /* ================= product ================= */
     if (page === 'product') {
       load().then(d => {
-        const p = d.bySlug[q.get('p') || q.get('id')];   /* ?id= links come from the film */
+        const want = q.get('p') || q.get('id');           /* ?id= links come from the film */
+        const p = d.bySlug[want] || d.products.find(x => x.shopify && x.shopify.handle === want);   /* links sent on from Shopify use its own name */
         if (!p) { $('[data-missing]').hidden = false; return; }
         const c = d.cat[p.category];
         document.title = `${p.name} · ${S.name}`;
