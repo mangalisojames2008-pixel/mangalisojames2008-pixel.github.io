@@ -1,0 +1,85 @@
+{
+  "help": "Real ratings only, copied from a public listing of the EXACT same product. source = the shop it comes from, e.g. AliExpress, Amazon, Takealot. rating = 1 to 5, count = number of ratings shown there, checked = the day you looked (YYYY-MM-DD). Leave rating at 0 until you have it: nothing shows. Keep a screenshot of every one. listing = your own note of the page, not shown to customers, but this file is public.",
+  "ratings": {
+    "xiaomi-redmi-watch-5-active": {
+      "name": "Xiaomi Redmi Watch 5 Active",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "xiaomi-smart-band-10": {
+      "name": "Xiaomi Smart Band 10",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "spovan-h7": {
+      "name": "Spovan H7 Screenless Smart Band",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "colmi-p71": {
+      "name": "Colmi P71 smartwatch",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "spovan-pr3": {
+      "name": "Spovan PR3 outdoor sports watch",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "colmi-r10": {
+      "name": "Colmi R10 smart ring",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "colmi-r12": {
+      "name": "Colmi R12 smart ring (touch display)",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "pu-leather-travel-watch-case": {
+      "name": "PU leather travel watch case",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "glass-top-wooden-display-box": {
+      "name": "Glass-top wooden display box",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    },
+    "aluminium-watch-case": {
+      "name": "Aluminium watch case",
+      "source": "",
+      "rating": 0,
+      "count": 0,
+      "checked": "",
+      "listing": ""
+    }
+  }
+}

@@ -21,6 +21,9 @@ window.STORE = {
     bundleCode: ''    /* optional: a Shopify discount code applied when the cart holds a full bundle */
   },
 
+  /* Customer reviews (Supabase). Both values are public by design. Never put a secret key here. */
+  reviews: { url: '', key: '' },
+
   /* WhatsApp for questions (contact page, footer, "Ask about this"). Not used for orders.
      Country code + number, digits only: 074 659 2098 is '27746592098'. */
   whatsapp: '27746592098',

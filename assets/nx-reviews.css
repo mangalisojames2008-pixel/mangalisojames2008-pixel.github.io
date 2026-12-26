@@ -36,3 +36,6 @@
 .nxr__pick input:checked ~ label svg { fill: var(--ember); }
 @media (hover: hover) { .nxr__pick label:hover svg, .nxr__pick label:hover ~ label svg { fill: #f0785f; } }
 .nxr__pick input:focus-visible + label { outline: 2px solid var(--ember); border-radius: 8px; }
+.nxr__hp { position: absolute !important; left: -9999px; }
+.nxr__sent { padding: 14px 16px; border-radius: 12px; background: rgba(21, 122, 65, .12); color: #10652f; font-weight: 600; outline: none; }
+.nxr__err { margin: 0; color: var(--ember-ink); font-weight: 500; }
