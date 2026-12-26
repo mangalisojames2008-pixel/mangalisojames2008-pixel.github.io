@@ -185,6 +185,7 @@ html:not(.js) .chapter__sticky { position: static; height: auto; }
   gap: 2.6vh; padding: 0 6vw; text-align: center; }
 .promise .kick { margin: 0; }
 .promise__words { font: 800 clamp(36px, 6vw, 92px)/1 "Inter Tight", system-ui, sans-serif; letter-spacing: -.035em; margin: 0; max-width: 16ch; }
+.promise__words [data-word] { padding-bottom: .11em; margin-bottom: -.11em; }   /* room for the tails of g and y inside the mask; the lines stay where they were */
 .promise__route { width: min(640px, 88vw); }
 .promise__route svg { display: block; width: 100%; height: auto; overflow: visible; }
 .promise__track { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 2; stroke-dasharray: 2 8; }

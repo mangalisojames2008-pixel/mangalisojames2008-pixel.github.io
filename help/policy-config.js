@@ -13,7 +13,7 @@ window.NXH = {
   // ---- shown on the site ----
   physicalAddress:"Rustenburg, North West, South Africa",
     vatNumber:      "[VAT number, or 'Not VAT registered']",
-  email:          "nexeracommerce@gmail.com",
+  email:          "nexeracommerce4@gmail.com",
   phone:          "074 659 2098",
   whatsapp:       "27746592098",                 // digits only, with country code, no + or spaces
   hours:          "Monday to Friday, 08:30–17:00 · Saturday, 09:00–13:00",

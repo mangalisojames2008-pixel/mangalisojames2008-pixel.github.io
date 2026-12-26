@@ -29,7 +29,7 @@ window.STORE = {
   whatsapp: '27746592098',
 
   /* Orders go here by email until Shopify is connected. Also shown on the contact page. */
-  email: 'nexeracommerce@gmail.com',
+  email: 'nexeracommerce4@gmail.com',
   phone: '074 659 2098',
   hours: 'Monday to Friday, 08:30–17:00 · Saturday, 09:00–13:00',
   area: 'South Africa',

@@ -1,5 +1,5 @@
 {
-  "help": "Real ratings only, copied from a public listing of the EXACT same product. source = the shop it comes from, e.g. AliExpress, Amazon, Takealot. rating = 1 to 5, count = number of ratings shown there, checked = the day you looked (YYYY-MM-DD). Leave rating at 0 until you have it: nothing shows. Keep a screenshot of every one. listing = your own note of the page, not shown to customers, but this file is public.",
+  "help": "Real ratings only, copied from a public listing of the EXACT same product. source = the shop it comes from, e.g. Takealot, Amazon. rating = 1 to 5, count = number of ratings shown there, checked = the day you looked (YYYY-MM-DD). Leave rating at 0 until you have it: nothing shows. Keep a screenshot of every one. listing = your own note of the page, not shown to customers, but this file is public.",
   "ratings": {
     "xiaomi-redmi-watch-5-active": {
       "name": "Xiaomi Redmi Watch 5 Active",

@@ -33,7 +33,6 @@
     return `<article class="card nx-card" data-cat="${esc(p.category)}" data-sig="${sig(p)}">
       <div class="stage stage--sq"><img class="shot" ${srcAttrs(p, p.image, '(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw')} alt="${esc(p.name)}" width="1000" height="1000" loading="lazy" decoding="async"></div>
       <div class="card__body">
-        <span class="nx-badge">NEXERA checked</span>
         <h3 class="card__name"><a href="${url(p)}">${esc(p.name)}</a></h3>
         ${p.label ? `<p class="tag">${esc(p.label)}</p>` : ''}
         <p class="card__line">${esc(p.description)}</p>
