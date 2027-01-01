@@ -270,6 +270,7 @@
     },
     {
       "slug": "colmi-p71",
+      "off": true,
       "name": "Colmi P71 smartwatch",
       "category": "watches",
       "price": 649,

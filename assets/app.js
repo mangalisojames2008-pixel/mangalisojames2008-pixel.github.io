@@ -208,8 +208,8 @@
       </div>
       <div class="footer__fine">
         <p>Watches and bands sold here are for fitness and general wellness. They are not medical devices and do not diagnose or treat any condition.</p>
-        <p>Product photos from Xiaomi, Colmi, Spovan and our suppliers.</p>
-        <p>Xiaomi, Redmi, Colmi and Spovan are trademarks of their owners. <span data-store>${esc(S.name)}</span> is an independent shop and is not linked to these brands.</p>
+        <p>Product photos from Xiaomi, Haylou, Amazfit and our suppliers.</p>
+        <p>Xiaomi, Redmi, Haylou and Amazfit are trademarks of their owners. <span data-store>${esc(S.name)}</span> is an independent shop and is not linked to these brands.</p>
         <p>Prices in rand, including VAT where it applies. Your cart stays on this device until you check out. Checkout and payment happen on Shopify.</p>
         <p>&copy; ${new Date().getFullYear()} <span data-store>${esc(S.name)}</span></p>
       </div>
