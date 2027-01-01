@@ -208,6 +208,7 @@
     },
     {
       "slug": "spovan-h7",
+      "off": true,
       "name": "Spovan H7 Screenless Smart Band",
       "category": "watches",
       "label": "Screenless band",
@@ -359,6 +360,7 @@
     },
     {
       "slug": "spovan-pr3",
+      "off": true,
       "name": "Spovan PR3 outdoor sports watch",
       "category": "watches",
       "price": 949,
@@ -432,6 +434,7 @@
     },
     {
       "slug": "colmi-r10",
+      "off": true,
       "name": "Colmi R10 smart ring",
       "category": "rings",
       "price": 1149,
@@ -548,6 +551,7 @@
     },
     {
       "slug": "colmi-r12",
+      "off": true,
       "name": "Colmi R12 smart ring (touch display)",
       "category": "rings",
       "price": 1549,
@@ -662,6 +666,7 @@
     },
     {
       "slug": "pu-leather-travel-watch-case",
+      "off": true,
       "name": "PU leather travel watch case",
       "category": "cases",
       "price": 259,
@@ -703,6 +708,7 @@
     },
     {
       "slug": "glass-top-wooden-display-box",
+      "off": true,
       "name": "Glass-top wooden display box",
       "category": "cases",
       "price": 469,
@@ -744,6 +750,7 @@
     },
     {
       "slug": "aluminium-watch-case",
+      "off": true,
       "name": "Aluminium watch case",
       "category": "cases",
       "price": 569,

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07070a">
 <title>Help centre · NEXERA</title>
-<meta name="description" content="Delivery, returns, warranty, ring sizing, contact details and policies for NEXERA, South Africa.">
+<meta name="description" content="Delivery, returns, warranty, contact details and policies for NEXERA, South Africa.">
 <link rel="stylesheet" href="help.css?v=ffb89867">
 <script src="policy-config.js?v=ac57b11b" defer></script>
-<script src="help.js?v=9cec3f7f" defer></script>
+<script src="help.js?v=85864059" defer></script>
 </head>
 <body class="nxh">
 <a class="nxh-skip" href="#nxh-main">Skip to content</a>
@@ -21,14 +21,14 @@
 <div class="nxh-hero">
   <p class="nxh-eyebrow">NEXERA · Help centre</p>
   <h1>Straight answers.<br><span>No small print games.</span></h1>
-  <p class="nxh-lead">How delivery works, how to return something, what our warranty covers, and how to find your ring size.</p>
+  <p class="nxh-lead">How delivery works, how to return something and what our warranty covers.</p>
   <label class="nxh-search"><span class="nxh-sr">Search help</span>
-    <input id="nxh-q" type="search" placeholder="Search: refund, delivery, ring size…" autocomplete="off"></label>
+    <input id="nxh-q" type="search" placeholder="Search: refund, delivery, warranty…" autocomplete="off"></label>
 </div>
 
 <nav class="nxh-tabs" aria-label="Help topics">
   <a href="#delivery">Delivery</a><a href="#returns">Returns</a><a href="#warranty">Warranty</a>
-  <a href="#ring-size">Ring size</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+  <a href="#ring-size" hidden>Ring size</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
 </nav>
 
 <main id="nxh-main">
@@ -66,9 +66,9 @@
   <details open><summary>Who pays for return delivery?</summary>
     <p><b>Change of mind:</b> you pay the cost of sending it back, as the law allows. <b>Faulty, damaged or wrong item:</b> we pay, and we arrange collection.</p></details>
   <details><summary>What condition does it need to be in?</summary>
-    <p>For a change-of-mind return, the item should come back with all its parts, charger, straps and box. Trying a watch or ring on is fine, but it shouldn't be worn for days, scratched or damaged. If it comes back damaged, we may deduct the reasonable cost of the damage, and we'll explain it.</p></details>
+    <p>For a change-of-mind return, the item should come back with all its parts, charger, straps and box. Trying a watch on is fine, but it shouldn't be worn for days, scratched or damaged. If it comes back damaged, we may deduct the reasonable cost of the damage, and we'll explain it.</p></details>
   <details><summary>Can I swap for a different size or colour?</summary>
-    <p>Yes. Message us within <span data-cfg="changeOfMindDays">7</span> days. Ring size swaps are free if we can get the size and the ring is returned unworn and undamaged.</p></details>
+    <p>Yes. Message us within <span data-cfg="changeOfMindDays">7</span> days.</p></details>
   <details><summary>Your rights in law</summary>
     <p>Online purchases come with a cooling-off right under section 44 of the Electronic Communications and Transactions Act: you can cancel within 7 days of receiving the goods, without a reason or penalty. Our <span data-cfg="changeOfMindDays">7</span>-day window follows that. Faulty goods are covered separately by the Consumer Protection Act (see <a href="#warranty">Warranty</a>). Nothing in our policies takes away your rights under South African law.</p></details>
 </section>
@@ -92,8 +92,8 @@
 </section>
 
 <!-- ============ RING SIZE ============ -->
-<section class="nxh-sec" id="ring-size" data-key="ring size sizer measure finger diameter circumference colmi sizing kit">
-  <p class="nxh-kick">04 · Ring size</p>
+<section class="nxh-sec" id="ring-size" data-off hidden data-key="ring size sizer measure finger diameter circumference colmi sizing kit">
+  <p class="nxh-kick">Ring size</p>
   <h2>Find your ring size</h2>
   <p>Smart rings fit more snugly than jewellery because of the sensors inside. A ring that's too loose spins and gives poor readings. Pick the finger you'll wear it on (most people choose the index finger) and measure at the end of the day, when fingers are slightly bigger.</p>
 
@@ -136,7 +136,7 @@
 
 <!-- ============ CONTACT ============ -->
 <section class="nxh-sec" id="contact" data-key="contact whatsapp email phone hours address complaint">
-  <p class="nxh-kick">05 · Contact</p>
+  <p class="nxh-kick">04 · Contact</p>
   <h2>Talk to a person</h2>
   <div class="nxh-cards3 nxh-cards4">
     <a class="nxh-card nxh-link" id="nxh-wa" href="https://wa.me/27746592098"><b>WhatsApp</b><span>Fastest. We usually reply within a few hours during business hours.</span></a>
@@ -150,7 +150,7 @@
 
 <!-- ============ PRIVACY ============ -->
 <section class="nxh-sec" id="privacy" data-key="privacy popia personal information data cookies marketing whatsapp">
-  <p class="nxh-kick">06 · Privacy</p>
+  <p class="nxh-kick">05 · Privacy</p>
   <h2>Your information</h2>
   <p>We follow the Protection of Personal Information Act (POPIA). Questions about your information: email us at <span data-cfg="email">nexeracommerce4@gmail.com</span>.</p>
   <details open><summary>What we collect and why</summary>
@@ -171,7 +171,7 @@
 
 <!-- ============ TERMS ============ -->
 <section class="nxh-sec" id="terms" data-key="terms conditions legal company registration address prices payment">
-  <p class="nxh-kick">07 · Terms &amp; legal information</p>
+  <p class="nxh-kick">06 · Terms &amp; legal information</p>
   <h2>Business details</h2>
   <dl class="nxh-dl">
     <dt>Store</dt><dd data-cfg="storeName">NEXERA</dd>
@@ -183,7 +183,7 @@
   <details open><summary>Prices and payment</summary>
     <p>All prices are in South African rand and include VAT where applicable. The delivery fee is shown before you pay. Your order is confirmed once payment is received. If a price on the site is obviously wrong, we'll contact you before processing the order, and you can cancel for a full refund.</p></details>
   <details><summary>Product information</summary>
-    <p>Fitness and health readings from watches and rings are for general wellness only. They are not medical devices and must not be used to diagnose or treat any condition. Product photos are from the manufacturer or supplier, and colours may vary slightly on screen.</p></details>
+    <p>Fitness and health readings from watches and bands are for general wellness only. They are not medical devices and must not be used to diagnose or treat any condition. Product photos are from the manufacturer or supplier, and colours may vary slightly on screen.</p></details>
   <details><summary>Saving these terms</summary>
     <p>You can print or save this page at any time. We'll send a copy of your order details by email or WhatsApp. If we update these terms, the version that applied on the day you ordered still applies to your order.</p></details>
   <p class="nxh-note">Last updated <span data-cfg="lastUpdated">23 November 2026</span>.</p>

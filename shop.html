@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop · NEXERA</title>
-<meta name="description" content="Fitness watches, smart rings and watch cases, priced in rand, delivered in South Africa.">
+<meta name="description" content="Fitness watches and bands, priced in rand, delivered in South Africa.">
 <meta name="theme-color" content="#f4f2ed">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css?v=07df89f1">
@@ -16,11 +16,11 @@
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.classList.contains('ready'))document.documentElement.classList.remove('js')},6000)</script>
 <script src="config.js?v=e12e39ae" defer></script>
 <script src="assets/card.js?v=a9d555cb" defer></script>
-<script src="assets/app.js?v=d5947a1e" defer></script>
+<script src="assets/app.js?v=f4b71208" defer></script>
 <script src="assets/free-delivery.js?v=3e03ad98" defer></script>
 <script src="assets/nx-cart.js?v=e5098e10" defer></script>
 <script src="assets/nx-ratings.js?v=27a03258" defer></script>
-<script src="assets/pages.js?v=1651deab" defer></script>
+<script src="assets/pages.js?v=e7dc3718" defer></script>
 <link rel="stylesheet" href="assets/nx-theme.css?v=371b6203">
 <link rel="stylesheet" href="assets/nx-moves.css?v=c8f1cb3d">
 <script src="assets/nx-moves.js?v=1ae7a679" defer></script>
@@ -36,9 +36,9 @@
   <nav aria-label="Main">
     <a href="index.html">Home</a>
     <a href="shop.html?c=watches">Watches <small data-from-label="watches">from R649</small></a>
-    <a href="shop.html?c=rings">Smart rings <small data-from-label="rings">from R1 149</small></a>
-    <a href="shop.html?c=cases">Watch cases <small data-from-label="cases">from R259</small></a>
-    <a href="index.html#bundle">Build a bundle</a>
+    <a href="shop.html?c=rings" hidden>Smart rings <small data-from-label="rings">from R1 149</small></a>
+    <a href="shop.html?c=cases" hidden>Watch cases <small data-from-label="cases">from R259</small></a>
+    <a href="index.html#bundle" hidden>Build a bundle</a>
     <a href="index.html#faq">Help &amp; FAQ</a>
     <a href="cart.html">Cart</a>
   </nav>
@@ -54,14 +54,14 @@
   <div class="wrap">
     <div class="shop__head">
       <h1 class="reveal" data-shop-title>Shop</h1>
-      <p class="lede reveal" data-shop-line>Every watch, smart ring and watch case we sell, in rand.</p>
+      <p class="lede reveal" data-shop-line>Every watch and band we sell, in rand.</p>
     </div>
     <div class="shop__bar">
       <div class="chips" role="group" aria-label="Category" data-filters>
         <button class="chip" type="button" data-c="" aria-pressed="true">All</button>
         <button class="chip" type="button" data-c="watches" aria-pressed="false">Watches</button>
-        <button class="chip" type="button" data-c="rings" aria-pressed="false">Smart rings</button>
-        <button class="chip" type="button" data-c="cases" aria-pressed="false">Watch cases</button>
+        <button class="chip" type="button" data-c="rings" aria-pressed="false" hidden>Smart rings</button>
+        <button class="chip" type="button" data-c="cases" aria-pressed="false" hidden>Watch cases</button>
       </div>
       <div class="field shop__sort">
         <label for="sort" class="sr-only">Sort</label>
@@ -93,15 +93,6 @@
         <div class="card__foot"><span class="price">R1 299</span><button class="btn card__add" type="button" data-add="xiaomi-smart-band-10">Add to cart</button></div>
       </div>
     </article>
-<article class="card nx-card" data-cat="watches" data-sig="ibkisn">
-      <div class="stage stage--sq"><img class="shot" src="images/spovan-h7.jpg" srcset="images/spovan-h7-960.jpg 960w, images/spovan-h7-1440.jpg 1440w, images/spovan-h7-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Spovan H7 Screenless Smart Band" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=spovan-h7">Spovan H7 Screenless Smart Band</a></h3>
-        <p class="tag">Screenless band</p>
-        <p class="card__line">No screen, no distractions. Wear it 24/7 and see your sleep, heart rate and recovery in the app.</p>
-        <div class="card__foot"><span class="price">R1 049</span><button class="btn card__add" type="button" data-add="spovan-h7">Add to cart</button></div>
-      </div>
-    </article>
 <article class="card nx-card" data-cat="watches" data-sig="1tpj9r4">
       <div class="stage stage--sq"><img class="shot" src="images/colmi-p71.jpg" srcset="images/colmi-p71-960.jpg 960w, images/colmi-p71-1440.jpg 1440w, images/colmi-p71-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Colmi P71 smartwatch" width="1000" height="1000" loading="lazy" decoding="async"></div>
       <div class="card__body">
@@ -109,60 +100,6 @@
         
         <p class="card__line">A large screen and calls from the wrist. A good first smartwatch for steps, sleep and workouts.</p>
         <div class="card__foot"><span class="price">R649</span><button class="btn card__add" type="button" data-add="colmi-p71">Add to cart</button></div>
-      </div>
-    </article>
-<article class="card nx-card" data-cat="watches" data-sig="16h1dun">
-      <div class="stage stage--sq"><img class="shot" src="images/spovan-pr3.jpg" srcset="images/spovan-pr3-960.jpg 960w, images/spovan-pr3-1440.jpg 1440w, images/spovan-pr3-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Spovan PR3 outdoor sports watch" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=spovan-pr3">Spovan PR3 outdoor sports watch</a></h3>
-        
-        <p class="card__line">A rugged outdoor watch for trail runs, hikes and site work. Ask us on WhatsApp which version we can get before you order.</p>
-        <div class="card__foot"><span class="price">R949</span><button class="btn card__add" type="button" data-add="spovan-pr3">Add to cart</button></div>
-      </div>
-    </article>
-<article class="card nx-card" data-cat="rings" data-sig="1k5tqzw">
-      <div class="stage stage--sq"><img class="shot" src="images/colmi-r10.jpg" srcset="images/colmi-r10-960.jpg 960w, images/colmi-r10-1440.jpg 1440w, images/colmi-r10-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Colmi R10 smart ring" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=colmi-r10">Colmi R10 smart ring</a></h3>
-        
-        <p class="card__line">Sleep, heart rate and activity tracking in a ring that weighs under 5 g. No screen, no buzzing, and you can swim with it.</p>
-        <div class="card__foot"><span class="price">R1 149</span><a class="btn btn--ghost card__add" href="product.html?p=colmi-r10">Choose ring size</a></div>
-      </div>
-    </article>
-<article class="card nx-card" data-cat="rings" data-sig="4b2if3">
-      <div class="stage stage--sq"><img class="shot" src="images/colmi-r12.jpg" srcset="images/colmi-r12-960.jpg 960w, images/colmi-r12-1440.jpg 1440w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Colmi R12 smart ring (touch display)" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=colmi-r12">Colmi R12 smart ring (touch display)</a></h3>
-        
-        <p class="card__line">A smart ring with its own small touch display. Check the time, your steps and the battery on your finger, without picking up your phone.</p>
-        <div class="card__foot"><span class="price">R1 549</span><a class="btn btn--ghost card__add" href="product.html?p=colmi-r12">Choose ring size</a></div>
-      </div>
-    </article>
-<article class="card nx-card" data-cat="cases" data-sig="blgcu8">
-      <div class="stage stage--sq"><img class="shot" src="images/pu-leather-travel-watch-case.jpg" srcset="images/pu-leather-travel-watch-case-960.jpg 960w, images/pu-leather-travel-watch-case-1440.jpg 1440w, images/pu-leather-travel-watch-case-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="PU leather travel watch case" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=pu-leather-travel-watch-case">PU leather travel watch case</a></h3>
-        
-        <p class="card__line">A compact zip case that keeps a watch from getting scratched in a gym bag or carry-on.</p>
-        <div class="card__foot"><span class="price">R259</span><button class="btn card__add" type="button" data-add="pu-leather-travel-watch-case">Add to cart</button></div>
-      </div>
-    </article>
-<article class="card nx-card" data-cat="cases" data-sig="crxsv6">
-      <div class="stage stage--sq"><img class="shot" src="images/glass-top-wooden-display-box.jpg" srcset="images/glass-top-wooden-display-box-960.jpg 960w, images/glass-top-wooden-display-box-1440.jpg 1440w, images/glass-top-wooden-display-box-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Glass-top wooden display box" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=glass-top-wooden-display-box">Glass-top wooden display box</a></h3>
-        
-        <p class="card__line">A wooden box with a glass lid, so your watches stay dust-free and still on show on a desk or dresser.</p>
-        <div class="card__foot"><span class="price">R469</span><button class="btn card__add" type="button" data-add="glass-top-wooden-display-box">Add to cart</button></div>
-      </div>
-    </article>
-<article class="card nx-card" data-cat="cases" data-sig="lubsj7">
-      <div class="stage stage--sq"><img class="shot" src="images/aluminium-watch-case.jpg" srcset="images/aluminium-watch-case-960.jpg 960w, images/aluminium-watch-case-1440.jpg 1440w, images/aluminium-watch-case-2160.jpg 2160w" sizes="(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw" alt="Aluminium watch case" width="1000" height="1000" loading="lazy" decoding="async"></div>
-      <div class="card__body">
-        <h3 class="card__name"><a href="product.html?p=aluminium-watch-case">Aluminium watch case</a></h3>
-        
-        <p class="card__line">A hard aluminium case with foam slots, for one to three watches. Made for travel where bags get thrown around.</p>
-        <div class="card__foot"><span class="price">R569</span><a class="btn btn--ghost card__add" href="product.html?p=aluminium-watch-case">Choose slots</a></div>
       </div>
     </article>
 <!-- cards:end -->

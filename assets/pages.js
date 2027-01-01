@@ -31,7 +31,7 @@
           $$('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cat)));
           const c = d.cat[cat];
           $('[data-shop-title]').textContent = c ? c.name : 'Shop';
-          $('[data-shop-line]').textContent = c ? c.line : 'Every watch, smart ring and watch case we sell, in rand.';
+          $('[data-shop-line]').textContent = c ? c.line : 'Every watch and band we sell, in rand.';
           document.title = `${c ? c.name : 'Shop'} · ${S.name}`;
         };
         $('[data-filters]').addEventListener('click', e => {
@@ -140,12 +140,13 @@
         });
         $('[data-pdp]').hidden = false;
 
-        /* related: the add-on and a case for watches, other rings for rings, watches for cases */
+        /* related: the add-on and a case for watches (other watches while no cases are for sale), other rings for rings, watches for cases */
+        const extras = d.products.some(x => x.addon || x.category === 'cases');
         const rel = d.products.filter(x => x.slug !== p.slug && x.inStock && (
-          p.category === 'watches' ? (x.addon || x.category === 'cases') :
+          p.category === 'watches' ? (extras ? x.addon || x.category === 'cases' : x.category === 'watches') :
           p.category === 'rings' ? (x.category === 'rings' || (x.category === 'watches' && !x.addon)) :
           x.category === 'watches' && !x.addon)).slice(0, 4);
-        if (rel.length) { $('[data-related]').innerHTML = rel.map(card).join(''); $('[data-related-wrap]').hidden = false; }
+        if (rel.length) { $('[data-related]').innerHTML = rel.map(card).join(''); $('[data-related-wrap]').hidden = false; if (p.category === 'watches' && !extras) $('[data-related-wrap] h2').textContent = 'More watches'; }
       }).catch(() => { $('[data-missing]').hidden = false; });
     }
 

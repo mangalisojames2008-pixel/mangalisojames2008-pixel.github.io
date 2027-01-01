@@ -17,7 +17,7 @@
   if ($("#nxh-mail") && C.email && !/^\[/.test(C.email)) $("#nxh-mail").href = `mailto:${C.email}`;
 
   /* 2. reveal sections + highlight the current tab */
-  const secs = $$(".nxh-sec"), tabs = $$(".nxh-tabs a");
+  const secs = $$(".nxh-sec:not([data-off])"), tabs = $$(".nxh-tabs a");
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) e.target.classList.add("in");
   }), { threshold: .08 });

@@ -193,21 +193,21 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28" decoding="async"><span data-store>${esc(S.name)}</span></a>
-          <p>Fitness watches, smart rings and watch cases, delivered in South Africa.</p>
+          <p>Fitness watches and bands, delivered in South Africa.</p>
         </div>
         <div><h2>Shop</h2><ul>
           <li><a href="shop.html?c=watches">Watches</a></li><li><a href="shop.html?c=rings">Smart rings</a></li>
           <li><a href="shop.html?c=cases">Watch cases</a></li><li><a href="index.html#bundle">Build a bundle</a></li></ul></div>
         <div><h2>Help</h2><ul>
           <li><a href="help/">Help centre</a></li><li><a href="help/#delivery">Delivery</a></li><li><a href="help/#returns">Returns and refunds</a></li>
-          <li><a href="help/#warranty">Warranty</a></li><li><a href="help/#ring-size">Ring size</a></li><li><a href="help/#contact">Contact</a></li>
+          <li><a href="help/#warranty">Warranty</a></li><li data-product="colmi-r10 colmi-r12"><a href="help/#ring-size">Ring size</a></li><li><a href="help/#contact">Contact</a></li>
           <li><a href="help/#privacy">Privacy</a></li><li><a href="help/#terms">Terms and legal</a></li></ul></div>
         <div><h2>Talk to us</h2><ul>
           <li><a href="${waLink('Hi ' + S.name + ', I have a question.')}" target="_blank" rel="noopener">WhatsApp</a></li>
           ${S.email ? `<li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li>` : ''}</ul></div>
       </div>
       <div class="footer__fine">
-        <p>Watches and rings sold here are for fitness and general wellness. They are not medical devices and do not diagnose or treat any condition.</p>
+        <p>Watches and bands sold here are for fitness and general wellness. They are not medical devices and do not diagnose or treat any condition.</p>
         <p>Product photos from Xiaomi, Colmi, Spovan and our suppliers.</p>
         <p>Xiaomi, Redmi, Colmi and Spovan are trademarks of their owners. <span data-store>${esc(S.name)}</span> is an independent shop and is not linked to these brands.</p>
         <p>Prices in rand, including VAT where it applies. Your cart stays on this device until you check out. Checkout and payment happen on Shopify.</p>
@@ -230,7 +230,7 @@
       if (!a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', icons.wa);
     });
     const t = document.body.dataset.title;
-    document.title = t ? `${t} · ${S.name}` : `${S.name} · Fitness watches and smart rings in South Africa`;
+    document.title = t ? `${t} · ${S.name}` : `${S.name} · Fitness watches in South Africa`;
   }
 
   /* any "Add to cart" button with data-add="slug" */
@@ -263,6 +263,8 @@
       const none = !prices(c).length;
       $$(`a[href$="shop.html?c=${c}"], a[href="#${c}"], [data-filters] [data-c="${c}"]`).forEach(el => { el.hidden = none; });
     }
+    const one = Object.keys(d.cat).filter(c => prices(c).length).length < 2;       /* only one kind of product: nothing to choose between */
+    $$('.bento-wrap, [data-filters]').forEach(el => { el.hidden = one; });
     $$('a[href$="#bundle"], #bundle').forEach(el => { el.hidden = !(prices('watches').length && prices('cases').length); });
   }
   /* one delivery sentence for the product page, the cart and the slide-in cart (amounts: config.js and free-delivery.js) */
