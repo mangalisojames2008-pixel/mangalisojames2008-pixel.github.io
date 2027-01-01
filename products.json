@@ -107,7 +107,30 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/xiaomi-redmi-watch-5-active.png",
+        "w": 900,
+        "h": 1673,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "ACTIVE",
+        "topic": "Everyday",
+        "line": "Built for the days that test you.",
+        "text": "Redmi Watch 5 Active. Calls from your wrist, 140+ workout modes, delivered anywhere in South Africa.",
+        "number": {
+          "value": "18",
+          "unit": "days",
+          "topic": "Battery",
+          "line": "One charge. Most of the month.",
+          "text": "Up to 18 days in typical use, measured by Xiaomi. Charge it on a Sunday and check again in a fortnight."
+        }
+      }
     },
     {
       "slug": "xiaomi-smart-band-10",
@@ -158,7 +181,30 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/xiaomi-smart-band-10.png",
+        "w": 700,
+        "h": 2109,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "BAND 10",
+        "topic": "Bands",
+        "line": "So light you forget it.",
+        "text": "Xiaomi Smart Band 10. A sharp AMOLED screen, a 5ATM water rating and up to 21 days between charges.",
+        "number": {
+          "value": "1500",
+          "unit": "nits peak",
+          "topic": "Display",
+          "line": "Bright enough for noon.",
+          "text": "Xiaomi Smart Band 10. A 1.72-inch AMOLED screen you can read on a Durban beach."
+        }
+      }
     },
     {
       "slug": "spovan-h7",
@@ -197,7 +243,29 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/spovan-h7.png",
+        "w": 500,
+        "h": 694,
+        "sizes": [
+          960,
+          1440
+        ]
+      },
+      "film": {
+        "word": "NO SCREEN",
+        "topic": "Screenless",
+        "line": "Rest smarter. Nothing to look at.",
+        "text": "Spovan H7. No screen, just quiet tracking you check in the app.",
+        "number": {
+          "value": "IP68",
+          "unit": "",
+          "topic": "Dust and water",
+          "line": "Nothing to look at. Little to worry about.",
+          "text": "Spovan H7. An IP68 dust and water rating on a soft woven strap. Your sleep and heart rate show in the app."
+        }
+      }
     },
     {
       "slug": "colmi-p71",
@@ -264,7 +332,30 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/colmi-p71.png",
+        "w": 800,
+        "h": 949,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "CALLS",
+        "topic": "Calls",
+        "line": "Take the call from your wrist.",
+        "text": "Colmi P71. A large screen, a built-in speaker and mic, and tracking for steps, sleep and workouts.",
+        "number": {
+          "value": "1.9",
+          "unit": "inch",
+          "topic": "Screen",
+          "line": "Big enough to read at a glance.",
+          "text": "Colmi P71. A 1.9-inch IPS screen, with calls from your wrist."
+        }
+      }
     },
     {
       "slug": "spovan-pr3",
@@ -314,7 +405,30 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/spovan-pr3.png",
+        "w": 700,
+        "h": 811,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "OUTDOOR",
+        "topic": "Outdoor",
+        "line": "Made for the trail, not the desk.",
+        "text": "Spovan PR3. A 50 m water rating, a tough case and big buttons for mud and sun.",
+        "number": {
+          "value": "50",
+          "unit": "m",
+          "topic": "Water",
+          "line": "Ready for the wet parts.",
+          "text": "Spovan PR3. A 50 m water rating, a tough case and big buttons for mud and sun."
+        }
+      }
     },
     {
       "slug": "colmi-r10",
@@ -407,7 +521,30 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/colmi-r10.png",
+        "w": 700,
+        "h": 849,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "RING",
+        "topic": "Rings",
+        "line": "Tracking you barely feel.",
+        "text": "Colmi R10. Under 5 g, no screen and no buzzing. Sizes 7 to 13.",
+        "number": {
+          "value": "4.5",
+          "unit": "grams",
+          "topic": "Weight",
+          "line": "You forget you have it on.",
+          "text": "Colmi R10. About 4.5 g, with your sleep, heart rate and activity in the app."
+        }
+      }
     },
     {
       "slug": "colmi-r12",
@@ -498,7 +635,30 @@
       "hires": [
         960,
         1440
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/colmi-r12.png",
+        "w": 800,
+        "h": 1003,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "RING",
+        "topic": "Rings",
+        "line": "All the tracking. Nothing on your wrist.",
+        "text": "Colmi R12 with a small touch display for the time and your steps. Sizes 7 to 13.",
+        "number": {
+          "value": "IP68",
+          "unit": "",
+          "topic": "Splashes",
+          "line": "Splashes are fine.",
+          "text": "Colmi R12. An IP68 splash rating and a small touch display. Take it off to swim."
+        }
+      }
     },
     {
       "slug": "pu-leather-travel-watch-case",
@@ -523,7 +683,23 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/pu-leather-travel-watch-case.png",
+        "w": 800,
+        "h": 872,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "TRAVEL",
+        "topic": "Cases",
+        "line": "Zip it up. Pack it in.",
+        "text": "PU leather travel watch case. It keeps a watch from getting scratched in a gym bag or carry-on."
+      }
     },
     {
       "slug": "glass-top-wooden-display-box",
@@ -548,7 +724,23 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/glass-top-wooden-display-box.png",
+        "w": 900,
+        "h": 572,
+        "sizes": [
+          960,
+          1440,
+          2160
+        ]
+      },
+      "film": {
+        "word": "BOX",
+        "topic": "Cases",
+        "line": "Keep the dust off. Keep them on show.",
+        "text": "Glass-top wooden display box. A wooden box with a glass lid for your desk or dresser."
+      }
     },
     {
       "slug": "aluminium-watch-case",
@@ -585,7 +777,29 @@
         960,
         1440,
         2160
-      ]
+      ],
+      "cut": {
+        "image": "images/cut/aluminium-watch-case.png",
+        "w": 900,
+        "h": 1188,
+        "sizes": [
+          960,
+          1440
+        ]
+      },
+      "film": {
+        "word": "TOUGH",
+        "topic": "Cases",
+        "line": "For bags that get thrown around.",
+        "text": "Aluminium watch case. A hard shell with foam slots for one to three watches.",
+        "number": {
+          "value": "3",
+          "unit": "watches",
+          "topic": "Slots",
+          "line": "Room for up to three.",
+          "text": "Aluminium watch case. Foam slots inside. Choose 1, 2 or 3 slots."
+        }
+      }
     }
   ]
 }

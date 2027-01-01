@@ -21,29 +21,81 @@
       });
     }
 
-    /* Products the owner switched off: app.js hides their film scenes (data-product). Here the film closes the gaps:
-       the opening scene shows another product if its own is off, the case row re-centres, the scene numbers follow on. */
-    function closeGaps(d) {
-      if (!Object.keys(d.off).length) return;
-      const hero = $('.cin [data-hero]'), was = hero && hero.dataset.hero;
-      if (hero && !d.bySlug[was]) {
-        const can = d.products.filter(x => !x.photoPending), w = can.filter(x => x.category === 'watches');
-        const p = w.find(x => x.slug !== 'spovan-h7') || w[0] || can[0];          /* the H7 photo is cut off at the edge: only if it is the last watch */
-        if (p) {
-          const cut = `images/cut/${p.slug}`, img = $('.prod', hero), big = (p.hires || []).includes(2160) && p.slug !== 'spovan-h7';
-          img.removeAttribute('width'); img.removeAttribute('height');
-          img.dataset.fallback = p.image; img.alt = p.name;
-          img.srcset = `${cut}-960.webp 960w, ${cut}-1440.webp 1440w${big ? `, ${cut}-2160.webp 2160w` : ''}`;
-          img.src = `${cut}.png`;
-          $('.giant', hero).textContent = { watches: 'READY', rings: 'RING', cases: 'CASE' }[p.category];
-          $('.copy p', hero).textContent = `${p.name}. ${p.description}`;
-          const a = $('.copy .btn', hero); a.href = url(p); $('[data-price]', a).dataset.price = p.slug;
-          hero.dataset.hero = p.slug;
-        }
+    /* ---------- which product shows in which place ----------
+       The owner picks this in the dashboard (saved in Shopify, d.layout.places). A place with no choice, or whose product is
+       off, keeps the product written in the HTML. A new product brings its own words, number, price and link ("film" in
+       products.json, or from the dashboard); the animation belongs to the place and stays the same.
+       '-' means: leave this place out. */
+    const counters = [], d3 = { watches: 'Watches', rings: 'Rings', cases: 'Cases' };
+    const big = n => n.toFixed(Number.isInteger(n) ? 0 : 1).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const filmOf = p => {
+      const f = p.film || {}, first = String(p.description || '').split(/(?<=[.!?])\s/)[0];
+      return { topic: d3[p.category], word: { watches: 'READY', rings: 'RING', cases: 'CASE' }[p.category],
+        line: p.name, text: p.line || first, ...Object.fromEntries(Object.entries(f).filter(x => x[1])) };
+    };
+    function picture(img, p) {
+      const c = p.cut, local = c && /^images\//.test(c.image);
+      img.removeAttribute('srcset'); img.hidden = false; img.alt = p.name; img.dataset.fallback = p.image;
+      img.classList.toggle('plate', !c);                       /* no cut-out: the photo on a light plate */
+      if (c && c.w) { img.setAttribute('width', c.w); img.setAttribute('height', c.h); } else { img.removeAttribute('width'); img.removeAttribute('height'); }
+      const sized = (u, w) => u + (u.includes('?') ? '&' : '?') + 'width=' + w;
+      if (local && c.sizes.length) img.srcset = c.sizes.map(w => `${c.image.replace(/\.png$/, `-${w}.webp`)} ${w}w`).join(', ');
+      else if (c && !local) img.srcset = [480, 960, 1440].map(w => `${sized(c.image, w)} ${w}w`).join(', ');
+      if (!img.getAttribute('sizes')) img.setAttribute('sizes', '(max-width:760px) 70vw, (min-width:2400px) 1300px, 84vw');
+      const src = c ? c.image : p.image;
+      img.src = local || !/^https:/.test(src) ? src : sized(src, 960);
+    }
+    function put(sc, p, place, same) {                          /* same: the standard product, only its words changed */
+      const f = filmOf(p), n = f.number, stat = $('.num', sc), use = stat && n ? n : null;
+      if (!same) { sc.dataset.product = p.slug; sc.hidden = false; picture($('.prod', sc), p); }
+      const word = $('.giant', sc); if (word) word.textContent = f.word;
+      const kick = $('.kick', sc);
+      kick.lastChild.nodeValue = kick.lastChild.nodeValue.replace(/·.*/, '· ' + (use ? use.topic : place === 'hero' ? d3[p.category] : f.topic));
+      $('.copy h2', sc).textContent = use ? use.line : f.line;
+      $('.copy p', sc).textContent = use ? use.text : f.text;
+      if (stat) {
+        /* the film engine keeps counting the old number on a part that is no longer on the page; this one counts the new number */
+        const el = document.createElement('span'); el.className = 'num'; stat.replaceWith(el);
+        const to = use && /^\d+(\.\d+)?$/.test(use.value) ? +use.value : NaN, unit = use && use.unit ? `<small>${esc(use.unit)}</small>` : '';
+        if (!use) el.hidden = true;
+        else if (isNaN(to) || reduce) el.innerHTML = esc(isNaN(to) ? use.value : big(to)) + unit;
+        else { const [a, b] = (stat.dataset.at || '.12,.55').split(',').map(Number); counters.push({ sc, el, to, unit, a, b, dec: (use.value.split('.')[1] || '').length, last: '' }); }
       }
+      const btn = $('.btn', sc); if (btn) { btn.href = url(p); $('[data-price]', btn).dataset.price = p.slug; }
+    }
+    function applyLayout(d) {
+      const places = (d.layout && d.layout.places) || {};
+      const pick = k => { const p = d.bySlug[places[k]]; return p && !p.photoPending ? p : null; };
+      let moved = Object.keys(d.off).length > 0;
+      $$('.cin .scene[data-slot]').forEach(sc => {
+        const k = sc.dataset.slot, std = sc.dataset.hero || sc.dataset.product, alt = $(`.cin [data-slot-alt="${k}"]`);
+        if (places[k] === '-' && k !== 'hero') { sc.hidden = true; moved = true; return; }
+        let p = pick(k);
+        if (p && $('.num', sc) && !filmOf(p).number) p = null;             /* this place is built around a number */
+        if (!p && k === 'hero' && !d.bySlug[std]) {                        /* the opening scene is never empty */
+          const can = d.products.filter(x => !x.photoPending), w = can.filter(x => x.category === 'watches');
+          p = w.find(x => x.slug !== 'spovan-h7') || w[0] || can[0];       /* the H7 photo is cut off at the edge: only if it is the last watch */
+        }
+        if (!p || p.slug === std) { const own = d.bySlug[std]; if (own && own.edited) put(sc, own, k, true); return; }
+        moved = true;
+        if (alt) { sc.hidden = true; put(alt, p, k); } else put(sc, p, k);
+        if (k === 'hero') sc.dataset.hero = p.slug;
+      });
+      $$('.rise__item[data-slot]').forEach(li => {
+        const k = li.dataset.slot, p = pick(k);
+        if (places[k] === '-') { li.hidden = true; moved = true; return; }
+        if (!p || p.slug === li.dataset.product) { const own = d.bySlug[li.dataset.product]; if (own) $('.rise__name', li).textContent = own.name; return; }
+        moved = true;
+        li.dataset.product = p.slug; li.hidden = false; $('a', li).href = url(p);
+        picture($('img', li), p); $('img', li).setAttribute('sizes', '(max-width:760px) 30vw, 22vw');
+        $('.rise__name', li).textContent = p.name; $('[data-price]', li).dataset.price = p.slug;
+      });
+      if (!moved) return;
+      /* close the gaps: the case row re-centres, the scene numbers follow on */
       const row = $('.rise__row');
       if (row) {
         const n = $$('.rise__item', row).filter(x => !x.hidden).length;
+        row.closest('.rise').hidden = !n;
         if (n && n < 3) { row.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`; row.style.width = `${n * 33}%`; }
       }
       let n = 0;
@@ -52,6 +104,13 @@
         if (!k.closest('[hidden]') && t && /\d\d ·/.test(t.nodeValue || '')) t.nodeValue = t.nodeValue.replace(/\d\d/, String(++n).padStart(2, '0'));
       });
       dispatchEvent(new Event('resize'));
+    }
+    function count() {
+      for (const c of counters) {
+        const r = c.sc.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - innerHeight)), t = clamp((p - c.a) / (c.b - c.a));
+        const v = c.to * t * t * (3 - 2 * t), s = c.dec ? v.toFixed(c.dec) : big(Math.round(v));
+        if (s !== c.last) { c.el.innerHTML = s + c.unit; c.last = s; }
+      }
     }
 
     /* ---------- chapters ---------- */
@@ -89,7 +148,9 @@
       });
       /* category tiles: the first product in each category that has a real photo */
       $$('[data-tile]').forEach(el => {
-        const p = d.products.find(x => x.category === el.dataset.tile && !x.photoPending && (el.dataset.tile !== 'watches' || x.slug === 'xiaomi-smart-band-10'))
+        const own = d.bySlug[((d.layout && d.layout.places) || {})['tile-' + el.dataset.tile]];      /* chosen in the dashboard */
+        const p = (own && own.category === el.dataset.tile && !own.photoPending ? own : null)
+          || d.products.find(x => x.category === el.dataset.tile && !x.photoPending && (el.dataset.tile !== 'watches' || x.slug === 'xiaomi-smart-band-10'))
           || d.products.find(x => x.category === el.dataset.tile && !x.photoPending);
         if (p) el.innerHTML = `<img class="shot" ${srcAttrs(p, p.image, '(max-width: 760px) 50vw, 30vw')} alt="" width="1000" height="1000" loading="lazy" decoding="async">`;
         else {                                        /* no photo yet in this category: a text tile, no empty plate */
@@ -106,6 +167,7 @@
     function frame() {
       queued = false;
       const vh = innerHeight, nh = navH(), frameH = vh - nh;
+      count();
 
       for (const c of chapters) {
         const r = c.sec.getBoundingClientRect();
@@ -167,7 +229,7 @@
 
     load().then(d => {
       try { showReadyScenes(d); } catch (e) { console.error(e); }
-      try { closeGaps(d); } catch (e) { console.error(e); }
+      try { applyLayout(d); } catch (e) { console.error(e); }
       try { buildChapters(d); } catch (e) { console.error(e); }
       try { buildBundle(d); } catch (e) { console.error(e); }
       kick();

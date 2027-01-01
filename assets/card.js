@@ -11,6 +11,10 @@
   /* Sharp photos on 1440p and 4K screens: a product's "hires" list (e.g. [960, 1440, 2160])
      means images/<name>-960.jpg and so on exist next to the photo. */
   function srcAttrs(p, src, sizes) {
+    if (/^https:\/\/cdn\.shopify\.com\//.test(src)) {       /* added from the dashboard: Shopify makes every size itself */
+      const at = w => `${esc(src + (src.includes('?') ? '&' : '?') + 'width=' + w)}`;
+      return `src="${at(960)}" srcset="${[480, 960, 1440].map(w => `${at(w)} ${w}w`).join(', ')}" sizes="${esc(sizes)}"`;
+    }
     const ws = (p && p.hires) || [];
     if (!ws.length || !/\.jpg$/.test(src)) return `src="${esc(src)}"`;
     const set = ws.map(w => `${esc(src.replace(/\.jpg$/, `-${w}.jpg`))} ${w}w`).join(', ');
@@ -52,7 +56,7 @@
      Shopify's option values in any order or wording ("9 / Gold", "Two Slots"). With no colour chosen (shop card,
      bundle) it is the colour in the product photo, the first one. Choices Shopify has no variant for come back as
      notes for the order line. Returns { id, notes } or null when nothing matches. */
-  const norm = x => String(x).toLowerCase().replace(/^ring size /, '').replace(/\bone\b/g, '1').replace(/\btwo\b/g, '2')
+  const norm = x => String(x).toLowerCase().replace(/^(ring )?size /, '').replace(/\bone\b/g, '1').replace(/\btwo\b/g, '2')
     .replace(/\bthree\b/g, '3').replace(/\bslots?\b/g, 'slot').trim();
   function variantFor(p, opt) {
     const sh = (p && p.shopify) || {}, vars = sh.variants || {}, keys = Object.keys(vars);

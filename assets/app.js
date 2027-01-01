@@ -15,24 +15,39 @@
      The owner switches products on and off and sets prices there (dashboard: see NOTES.md). A product Shopify
      does not list is off: it disappears from every page. Texts and photos stay in products.json, which also
      holds the last known price and "off", used only when Shopify can't be reached. */
-  const LIVE = 'nx-live', DAY = 864e5;
+  /* The owner's dashboard also saves two things in Shopify, read here in a second request (so a problem there can never
+     touch the prices): "layout", which product shows in which place, and "site", per product: changed texts, or a whole
+     product that was added from the dashboard and is not in products.json. See NOTES.md, "Dashboard". */
+  const LIVE = 'nx-live2', DAY = 864e5;
   const remember = m => { try { localStorage.setItem(LIVE, JSON.stringify({ t: Date.now(), m })); } catch (e) { /* storage blocked */ } return m; };
   const known = maxAge => {
     try { const k = JSON.parse(localStorage.getItem(LIVE)); return k && k.m && Date.now() - k.t < maxAge ? k.m : null; } catch (e) { return null; }
   };
-  /* { handle: [price, can be bought] } */
-  async function askShopify() {
+  async function ask(query) {
     const sh = S.shopify, ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch(`https://${sh.domain}/api/${sh.apiVersion || '2025-10'}/graphql.json`, {
         method: 'POST', signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': sh.storefrontToken },
-        body: JSON.stringify({ query: '{products(first:250){nodes{handle availableForSale priceRange{maxVariantPrice{amount}}}}}' })
+        body: JSON.stringify({ query })
       });
-      const list = (await r.json()).data.products.nodes;
-      if (!list.length) throw new Error('Shopify sent an empty list');
-      return remember(Object.fromEntries(list.map(x => [x.handle, [+x.priceRange.maxVariantPrice.amount, x.availableForSale]])));
+      return (await r.json()).data;
     } finally { clearTimeout(t); }
+  }
+  const json = x => { try { const v = JSON.parse(x.value); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } };
+  /* { shop: { handle: [price, can be bought] }, layout, site: { handle: {...} } } */
+  async function askShopify() {
+    const [a, b] = await Promise.all([
+      ask('{products(first:250){nodes{handle availableForSale priceRange{maxVariantPrice{amount}}}}}'),
+      ask('{shop{metafield(namespace:"nexera",key:"layout"){value}} products(first:250){nodes{handle metafield(namespace:"nexera",key:"site"){value}}}}')
+        .catch(e => { console.warn('Layout not available, using the standard one:', e.message); return null; })
+    ]);
+    const list = a.products.nodes;
+    if (!list.length) throw new Error('Shopify sent an empty list');
+    const was = known(DAY), m = { shop: Object.fromEntries(list.map(x => [x.handle, [+x.priceRange.maxVariantPrice.amount, x.availableForSale]])) };
+    m.layout = b && b.shop ? json(b.shop.metafield) : was && was.layout;
+    m.site = b && b.products ? Object.fromEntries(b.products.nodes.map(x => [x.handle, json(x.metafield)]).filter(x => x[1])) : (was && was.site) || {};
+    return remember(m);
   }
   /* Never holds a page up for long. Moving between our own pages uses the list from a moment ago and refreshes it
      behind the scenes. A new visit or a refresh waits for Shopify, at most 2.5 seconds, then uses the last known list. */
@@ -44,14 +59,31 @@
     const recent = inside && known(6e5);
     return recent ? Promise.resolve(recent) : Promise.race([ask, new Promise(ok => setTimeout(() => ok(known(DAY)), 2500))]);
   }
-  function merge(text, m) {
-    const d = JSON.parse(text), all = d.products;
+  const own = u => typeof u === 'string' && (/^images\//.test(u) || /^https:\/\/cdn\.shopify\.com\//.test(u));   /* only our own pictures */
+  function merge(text, live) {
+    const d = JSON.parse(text), all = d.products, site = (live && live.site) || {};
+    let m = live && live.shop;
+    d.layout = (live && live.layout) || {};
+    /* texts changed in the dashboard, then the products added there */
+    for (const p of all) {
+      const x = site[p.shopify && p.shopify.handle]; if (!x || x.added) continue;
+      for (const k of ['name', 'description', 'features']) if (x[k] && x[k].length) p[k] = x[k];
+      if (x.film) { p.film = { ...p.film, ...x.film }; p.edited = true; }
+    }
+    for (const h in site) {
+      const x = site[h];
+      if (!x.added || !m || !m[h] || !own(x.image) || !x.shopify || all.some(p => p.slug === h || (p.shopify && p.shopify.handle === h))) continue;
+      if (!d.categories.some(c => c.id === x.category)) continue;
+      all.push({ ...x, slug: h, cut: x.cut && own(x.cut.image) ? x.cut : null, colours: (x.colours || []).some(c => own(c.image)) ? x.colours.filter(c => own(c.image)) : undefined, inStock: true });
+    }
     const state = p => {
       const h = p.shopify && p.shopify.handle;
       if (m && h) return m[h] || null;
       return p.off ? null : [p.price, true];
     };
     if (!all.some(state)) m = null;                    /* nothing matches: something is wrong at Shopify, so keep the shop open */
+    const order = Array.isArray(d.layout.order) ? d.layout.order : [], at = p => { const i = order.indexOf(p.slug); return i < 0 ? 999 : i; };
+    if (order.length) all.sort((a, b) => at(a) - at(b));      /* same place = same order as before (sort is stable) */
     d.off = {};
     d.products = all.filter(p => {
       const s = state(p); delete p.off;
