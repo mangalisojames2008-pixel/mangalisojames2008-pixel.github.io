@@ -67,19 +67,23 @@
 
         /* pictures: main photo (or colour photos), then the extra angles */
         const stageEl = $('[data-pdp-stage]');
+        const sized = (u, w) => /^https:\/\/cdn\.shopify\.com\//.test(u) ? `${u}${u.includes('?') ? '&' : '?'}width=${w}` : u;   /* Shopify makes every size itself */
         const show = (src, alt) => {
           const img = stageEl.querySelector('img.shot'); if (!img) return;
           const hi = pics.find(x => x.image === src);
           const ws = hi && hi.hi && /\.jpg$/.test(src) ? (p.hires || []) : [];
-          if (ws.length) { img.setAttribute('srcset', ws.map(w => `${src.replace(/\.jpg$/, `-${w}.jpg`)} ${w}w`).join(', ')); img.setAttribute('sizes', PDP_SIZES); }
+          if (sized(src, 1) !== src) { img.setAttribute('srcset', [480, 960, 1440].map(w => `${sized(src, w)} ${w}w`).join(', ')); img.setAttribute('sizes', PDP_SIZES); }
+          else if (ws.length) { img.setAttribute('srcset', ws.map(w => `${src.replace(/\.jpg$/, `-${w}.jpg`)} ${w}w`).join(', ')); img.setAttribute('sizes', PDP_SIZES); }
           else { img.removeAttribute('srcset'); img.removeAttribute('sizes'); }
-          img.src = src; img.alt = alt || p.name; img.hidden = false;
+          img.src = sized(src, 960); img.alt = alt || p.name; img.hidden = false;
           $$('[data-thumb]').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.thumb === src)));
         };
         const pics = p.photoPending ? [] : [...(p.colours ? p.colours.map(c => ({ image: c.image, label: c.name, hi: true })) : [{ image: p.image, label: p.name, hi: true }]), ...(p.gallery || [])];
         if (pics.length > 1) {
-          $('[data-thumbs]').innerHTML = pics.map(g => `<button type="button" class="pdp__thumb stage" data-thumb="${esc(g.image)}" aria-pressed="${g.image === p.image}" aria-label="${esc(g.label)}"><img class="shot" src="${esc(g.image)}" alt="" width="1000" height="1000" loading="lazy" decoding="async"></button>`).join('');
-          $('[data-thumbs]').addEventListener('click', e => { const t = e.target.closest('[data-thumb]'); if (t) show(t.dataset.thumb, `${p.name}, ${t.getAttribute('aria-label')}`); });
+          $('[data-thumbs]').innerHTML = pics.map(g => `<button type="button" class="pdp__thumb stage" data-thumb="${esc(g.image)}" aria-pressed="${g.image === p.image}" aria-label="${esc(g.label)}"><img class="shot" src="${esc(sized(g.image, 240))}" alt="" width="1000" height="1000" loading="lazy" decoding="async"></button>`).join('');
+          $('[data-thumbs]').addEventListener('click', e => { const t = e.target.closest('[data-thumb]'); if (!t) return;
+            const chip = $$('[data-colour-chips] [data-c]').find(x => x.dataset.img === t.dataset.thumb);      /* a picture of a colour also chooses that colour */
+            if (chip) chip.click(); else show(t.dataset.thumb, `${p.name}, ${t.getAttribute('aria-label')}`); });
         }
 
         /* colour */

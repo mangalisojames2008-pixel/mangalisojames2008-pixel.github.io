@@ -126,7 +126,7 @@
           `<img class="shot${i ? '' : ' is-on'}" ${srcAttrs(p, p.image, STAGE_SIZES)} alt="${esc(p.name)}" width="1000" height="1000" loading="lazy" decoding="async">`).join('');
         caps.innerHTML = list.map((p, i) => {
           const act = !p.inStock ? '<span class="soldout">Sold out</span>'
-            : p.options ? `<a class="btn" href="${url(p)}">Choose ${esc(p.options.label.toLowerCase())}</a>`
+            : ShopCard.pick(p) ? `<a class="btn" href="${url(p)}">Choose ${esc(ShopCard.pick(p))}</a>`
             : `<button class="btn" type="button" data-add="${esc(p.slug)}">Add to cart</button>`;
           return `<div class="cap${i ? '' : ' is-on'}">
             <h3>${esc(p.name)}</h3><p class="cap__price price">${fmt(p.price)}</p>

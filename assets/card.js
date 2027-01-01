@@ -28,11 +28,14 @@
     return (h >>> 0).toString(36);
   }
 
+  /* what the customer must choose on the product page: ring size, slots or colour ('' = nothing) */
+  const pick = p => p.options ? p.options.label.toLowerCase() : (p.colours || []).length > 1 ? 'colour' : '';
+
   function card(p) {
     const btn = !p.inStock
       ? '<span class="soldout">Sold out</span>'
-      : p.options
-        ? `<a class="btn btn--ghost card__add" href="${url(p)}">Choose ${esc(p.options.label.toLowerCase())}</a>`
+      : pick(p)
+        ? `<a class="btn btn--ghost card__add" href="${url(p)}">Choose ${esc(pick(p))}</a>`
         : `<button class="btn card__add" type="button" data-add="${esc(p.slug)}">Add to cart</button>`;
     return `<article class="card nx-card" data-cat="${esc(p.category)}" data-sig="${sig(p)}">
       <div class="stage stage--sq"><img class="shot" ${srcAttrs(p, p.image, '(max-width: 760px) 46vw, (min-width: 2400px) 560px, 24vw')} alt="${esc(p.name)}" width="1000" height="1000" loading="lazy" decoding="async"></div>
@@ -73,6 +76,6 @@
     return { id: vars[k], notes: parts.filter(x => !ks.includes(norm(x))) };
   }
 
-  const api = { esc, fmt, url, srcAttrs, sig, card, fill, variantFor };
+  const api = { esc, fmt, url, srcAttrs, sig, pick, card, fill, variantFor };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.ShopCard = api;
 })(typeof window !== 'undefined' ? window : globalThis);
